@@ -12,6 +12,12 @@
 <script>
 const CONFIG = {
 
+  /* ---------- THEME ----------
+     Switch between two looks by changing the value below:
+     "light"  →  White background, navy & grey text  (clean, minimal)
+     "dark"   →  Navy background, white text          (bold, dramatic) */
+  theme: "light",
+
   /* ---------- FONT ----------
      Try any Google Font name below, e.g.:
      "Bahnschrift"  (default — local Windows/Mac font, no import needed)
@@ -21,17 +27,13 @@ const CONFIG = {
      "Raleway"
      "Montserrat"
      If using a Google Font, also update the @import line in <style> below. */
-  // font: "Bahnschrift",
-  // font: "Roboto Condensed",
-  font: "Times New Roman",
-
-
+  font: "Bahnschrift",
 
   /* ---------- PERSONAL INFO ---------- */
   name:        "Manas Apte",
   tagline:     "AI · Analytics · Strategy",
   eyebrow:     "MS Information Systems · UMD Smith · Graduating Dec 2026",
-  heroTitle:   "Problems first.<br>Technology second.",
+  heroTitle:   "<i>Problems first.</i><br><i>Technology second.</i>",
   heroSub:     "I sit at the intersection of business strategy and AI engineering. I don't just build models — I identify the right problem, architect the right solution, and deliver it. From requirement gathering to production deployment, I own the full cycle.",
   email:       "mapte@umd.edu",
   linkedin:    "https://linkedin.com/in/manasapte",
@@ -183,7 +185,7 @@ const CONFIG = {
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --navy:       #082e67;
+    --navy:       #0A1628;
     --navy-mid:   #1E3A6E;
     --blue-acc:   #2B5BA8;
     --grey-dark:  #4A5568;
@@ -238,11 +240,12 @@ const CONFIG = {
     color: var(--blue-acc); font-weight: 600; margin-bottom: 14px;
   }
   .hero h1 {
-    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
     line-height: 1.15; color: var(--navy);
     margin-bottom: 20px;
   }
   .hero h1 em { font-style: normal; color: var(--navy-mid); }
+  .hero h1 i { font-style: italic; color: var(--navy); }
   .hero-sub {
     font-size: 1rem; color: var(--grey-dark); max-width: 620px;
     line-height: 1.7; margin-bottom: 32px;
@@ -491,6 +494,21 @@ const CONFIG = {
 
 <script>
 /* ── Render everything from CONFIG ── */
+
+/* Apply theme */
+const root = document.documentElement;
+if (CONFIG.theme === "dark") {
+  root.style.setProperty("--white",       "#0A1628");
+  root.style.setProperty("--bg",          "#0F1F3A");
+  root.style.setProperty("--navy",        "#E8EDF5");
+  root.style.setProperty("--navy-mid",    "#94B8E0");
+  root.style.setProperty("--blue-acc",    "#7FB3E8");
+  root.style.setProperty("--grey-dark",   "#C5D1E0");
+  root.style.setProperty("--grey-mid",    "#7A91AA");
+  root.style.setProperty("--grey-light",  "#162340");
+  root.style.setProperty("--grey-border", "#1E3A6E");
+}
+/* light theme = CSS defaults, nothing to override */
 
 document.title = CONFIG.name + " — Portfolio";
 document.getElementById("page-title").textContent = CONFIG.name + " — Portfolio";

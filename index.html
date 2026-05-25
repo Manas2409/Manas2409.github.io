@@ -1,984 +1,595 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Manas Apte — AI & Analytics Strategist</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ============================================================
+     EASY EDIT ZONE — Change anything between the quotes below.
+     Save the file, open it in your browser to preview,
+     then push to GitHub Pages when happy.
+     ============================================================ -->
+<script>
+const CONFIG = {
+
+  /* ---------- FONT ----------
+     Try any Google Font name below, e.g.:
+     "Bahnschrift"  (default — local Windows/Mac font, no import needed)
+     "Roboto Condensed"
+     "IBM Plex Sans"
+     "DM Sans"
+     "Raleway"
+     "Montserrat"
+     If using a Google Font, also update the @import line in <style> below. */
+  font: "Bahnschrift",
+
+  /* ---------- PERSONAL INFO ---------- */
+  name:        "Manas Apte",
+  tagline:     "AI · Analytics · Strategy",
+  eyebrow:     "MS Information Systems · UMD Smith · Graduating Dec 2026",
+  heroTitle:   "Problems first.<br>Technology second.",
+  heroSub:     "I sit at the intersection of business strategy and AI engineering. I don't just build models — I identify the right problem, architect the right solution, and deliver it. From requirement gathering to production deployment, I own the full cycle.",
+  email:       "mapte@umd.edu",
+  linkedin:    "https://linkedin.com/in/manasapte",
+  github:      "https://github.com/manasapte",
+  location:    "College Park, Maryland",
+  resumeLink:  "#",   /* Replace with your resume PDF link */
+  hiringNote:  "Open to Summer / Fall 2026 internships in AI/ML · Data Engineering · Analytics Strategy",
+
+  /* ---------- STATS ---------- */
+  stats: [
+    { num: "2+",  label: "Years AI\nEngineering" },
+    { num: "4",   label: "Flagship AI\nProducts Shipped" },
+    { num: "20+", label: "Enterprise\nClients Impacted" },
+    { num: "★",   label: "Rising Star Award\n· AGA Finalist 2026" },
+  ],
+
+  /* ---------- ABOUT / PHILOSOPHY ---------- */
+  philosophyParagraphs: [
+    "Most people treat AI like a hammer looking for nails. I treat it like a consultant's toolkit — something you pick up only after you've understood the problem deeply.",
+    "At Actin Technologies, I joined as an intern and became their first AI team member within weeks — not because I knew every framework, but because I could sit across from a client, map their operational pain, and translate it into something buildable.",
+    "I built Brainwave — a multi-agent enterprise intelligence platform integrating SAP, Zoho, and Salesforce — from whiteboard to production. I built a GraphRAG maintenance assistant that handled relationship-dense industrial data that naive vector search couldn't touch. Each project started not with a model choice, but with a business question.",
+    "Now at UMD Smith, I'm formalizing that instinct — studying systems analysis, data strategy, and the organizational dynamics that determine whether an AI initiative succeeds or quietly dies in a sandbox.",
+  ],
+  philosophyQuote: "The best AI solutions come from people who understand both the boardroom conversation and the database schema.",
+  philosophyProfile: [
+    { label: "Current",     value: "MS Information Systems · UMD Smith School of Business · Dec 2026" },
+    { label: "Prior Role",  value: "AI Engineer — Actin Technologies · First AI hire · Full-cycle ownership · 2 years" },
+    { label: "Education",   value: "B.E. Computer Science · 2023 · President, ACES — led 100+ person events" },
+    { label: "Recognition", value: "Rising Star Award · Certificate of Appreciation · Client Engagement" },
+    { label: "Competition", value: "AGA Datathon 2026 — Finalist · Association of Government Accountants · National" },
+    { label: "Target Roles",value: "AI/ML · Data Engineering · Analytics Strategy · Open to Summer / Fall 2026" },
+  ],
+
+  /* ---------- EXPERIENCE ---------- */
+  experience: [
+    {
+      role:    "AI Engineer",
+      company: "Actin Technologies",
+      type:    "Full-time · AI Team",
+      period:  "Aug 2023 – Jun 2025",
+      summary: "First AI hire at an enterprise software company serving 20+ clients. Owned the complete product lifecycle — requirement gathering, stakeholder alignment, architecture, development, and client-facing delivery — across four production AI systems.",
+      bullets: [
+        "Architected Brainwave: multi-agent enterprise intelligence platform unifying SAP, Zoho CRM, and Salesforce into a ClickHouse data layer",
+        "Built a GraphRAG Maintenance Assistant enabling natural-language queries over complex industrial knowledge graphs",
+        "Delivered a Medical Document Intelligence system combining OCR, layout analysis, and LLM extraction for healthcare clients",
+        "Shipped an Automated Meter Reading pipeline using computer vision for utility industry clients",
+        "Awarded Rising Star Award and Certificate of Appreciation for exceptional client engagement",
+      ],
+    },
+    {
+      role:    "Project Intern — Data Analytics",
+      company: "Actin Technologies",
+      type:    "Intern → Offer",
+      period:  "Jan – Aug 2023",
+      summary: "Joined on a data analytics module engagement. Demonstrated enough depth to be offered a full-time AI engineering role within weeks — becoming the company's first dedicated AI team member.",
+      bullets: [
+        "Built analytics dashboards and pipelines surfacing operational insights for enterprise clients",
+        "Worked directly with stakeholders to translate business problems into technical specifications",
+      ],
+    },
+    {
+      role:    "MS Information Systems",
+      company: "UMD Smith School",
+      type:    "Graduate",
+      period:  "Jan 2026 – Dec 2026",
+      summary: "Formalizing the link between systems thinking and AI strategy. Coursework spans distributed databases, systems analysis and design, and the organizational dynamics of enterprise technology.",
+      bullets: [
+        "Built Hospital Management System graph database app: Neo4j + Streamlit + PyVis with full CRUD operations",
+        "Completed advanced MongoDB and relational modeling projects across database engineering coursework",
+        "AGA Datathon 2026 National Finalist",
+      ],
+    },
+  ],
+
+  /* ---------- PROJECTS ---------- */
+  projects: [
+    {
+      badge:   "Flagship · Multi-Agent Platform · Enterprise AI",
+      title:   "Brainwave — Enterprise Intelligence Platform",
+      desc:    "A multi-agent system that gives enterprise teams a single natural-language interface across their entire software stack. Agents handle query routing, cross-system data retrieval, synthesis, and insight delivery. The core challenge was not the model — it was designing the data architecture: unifying SAP ERP, Zoho CRM, and Salesforce into a ClickHouse backend that could respond in milliseconds at enterprise scale.",
+      tags:    ["Multi-Agent Orchestration", "ClickHouse", "SAP · Zoho · Salesforce", "LangChain", "Python", "FastAPI"],
+    },
+    {
+      badge:   "Knowledge Graph · RAG",
+      title:   "GraphRAG Maintenance Assistant",
+      desc:    "Industrial equipment maintenance has relationship-dense knowledge that vector search fundamentally can't navigate — failure modes connect to components connect to procedures. GraphRAG lets users query this graph in natural language with retrieval that respects the structure of the domain, not just surface similarity.",
+      tags:    ["GraphRAG", "Neo4j", "LLM Engineering", "Python"],
+    },
+    {
+      badge:   "Document Intelligence · Healthcare",
+      title:   "Medical Document Intelligence",
+      desc:    "End-to-end pipeline extracting structured data from unstructured medical documents across healthcare clients — combining OCR, layout analysis, and LLM-based entity extraction to reduce manual processing time and error rates significantly.",
+      tags:    ["OCR + Layout Analysis", "LLM Extraction", "Document AI", "Python"],
+    },
+    {
+      badge:   "Computer Vision · Utilities",
+      title:   "Automated Meter Reading Pipeline",
+      desc:    "CV-based pipeline for automatic utility meter reading from field images. Handles varied lighting, meter types, and angles in real production environments — turning a labor-intensive manual process into an automated data pipeline.",
+      tags:    ["Computer Vision", "OCR", "AWS", "Image Pipeline"],
+    },
+    {
+      badge:   "Graph DB · Academic",
+      title:   "Hospital Management System",
+      desc:    "Graph database application modeling complex hospital entity relationships — patients, doctors, departments, diagnoses, and treatments. Interactive Streamlit UI with PyVis graph visualization for exploring the knowledge graph dynamically.",
+      tags:    ["Neo4j", "Streamlit", "PyVis", "Python"],
+    },
+    {
+      badge:   "Data Science · Competition",
+      title:   "AGA Datathon 2026 — Finalist",
+      desc:    "National finalist in the Association of Government Accountants' data challenge, applying analytics and data science methods to government financial data problems under competitive, time-constrained conditions.",
+      tags:    ["Data Science", "Analytics", "Gov. Finance Data", "Python"],
+    },
+  ],
+
+  /* ---------- SKILLS ---------- */
+  skillGroups: [
+    {
+      title: "AI / LLM",
+      items: ["Multi-Agent Systems", "RAG · GraphRAG", "LLM Engineering", "LangChain · LangGraph", "Prompt Engineering", "Document AI · OCR", "Computer Vision"],
+    },
+    {
+      title: "Data Engineering",
+      items: ["Python (advanced)", "SQL · PostgreSQL", "ClickHouse", "MongoDB · PyMongo", "Neo4j (Graph DB)", "ETL Pipeline Design", "FastAPI · REST APIs"],
+    },
+    {
+      title: "Strategy / Analysis",
+      items: ["Requirements Engineering", "Stakeholder Management", "Systems Analysis & Design", "Business Case Development", "Process Modeling · DFDs", "Cost-Benefit Analysis", "Client Engagement"],
+    },
+    {
+      title: "Tools & Cloud",
+      items: ["AWS", "Git · GitHub", "Streamlit", "Agile · SDLC", "Tableau · Power BI", "Jupyter · VSCode", "SAP · Zoho · Salesforce"],
+    },
+  ],
+
+};
+</script>
+<!-- ============================================================
+     END OF EASY EDIT ZONE
+     ============================================================ -->
+
+<title id="page-title">Portfolio</title>
+
 <style>
-:root {
-  --ink: #ffffff;
-  --ink2: #8c8983;
-  --ink3: #211f1b;
-  --ink4: #2c2a25;
-  --rule: rgba(255,255,255,0.07);
-  --rule2: rgba(255,255,255,0.13);
-  --text: #8c8983;
-  --text-mid: #a09890;
-  --text-low: #5c5750;
-  --gold: #2061b0;
-  --gold-dim: rgba(74,158,255,0.10);
-  --gold-dim2: rgba(74,158,255,0.05);
-  --navy: #1e2d45;
-  --navy-bright: #2a4166;
-}
+  /* If using a Google Font, replace the @import line below.
+     Example: @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap');
+     Then set CONFIG.font = "Raleway" above. */
+  /* @import url('https://fonts.googleapis.com/css2?family=YOUR_FONT&display=swap'); */
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-body {
-  background: var(--ink);
-  color: var(--text);
-  font-family: 'Jost', sans-serif;
-  font-size: 15px;
-  line-height: 1.75;
-  -webkit-font-smoothing: antialiased;
-  cursor: none;
-}
+  :root {
+    --navy:       #082e67;
+    --navy-mid:   #1E3A6E;
+    --blue-acc:   #2B5BA8;
+    --grey-dark:  #4A5568;
+    --grey-mid:   #718096;
+    --grey-light: #E8EDF5;
+    --grey-border:#D1D9E6;
+    --white:      #ffffff;
+    --bg:         #F7F9FC;
+  }
 
-/* CUSTOM CURSOR */
-.cursor {
-  position: fixed;
-  width: 8px; height: 8px;
-  background: var(--gold);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
-}
-.cursor-ring {
-  position: fixed;
-  width: 32px; height: 32px;
-  border: 1px solid rgba(74,158,255,0.4);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: transform 0.15s ease, width 0.25s, height 0.25s, opacity 0.25s;
-}
-body:hover .cursor { opacity: 1; }
+  html { scroll-behavior: smooth; }
 
-/* TOP RULE */
-.top-rule {
-  position: fixed; top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
-  z-index: 200;
-  opacity: 0.7;
-}
+  body {
+    font-family: var(--site-font, 'Bahnschrift'), 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    line-height: 1.6;
+  }
 
-/* NAV */
-nav {
-  position: fixed; top: 2px; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.4rem 3rem;
-  background: rgba(15,14,12,0.92);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--rule);
-}
-.nav-wordmark {
-  display: flex; flex-direction: column;
-  text-decoration: none;
-}
-.nav-wordmark .name {
-  font-family: 'Playfair Display', serif;
-  font-size: 15px; font-weight: 600;
-  color: var(--text); letter-spacing: 0.02em;
-  line-height: 1.2;
-}
-.nav-wordmark .role {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px; color: var(--gold);
-  letter-spacing: 0.14em; text-transform: uppercase;
-  line-height: 1;
-}
-.nav-right { display: flex; align-items: center; gap: 2.5rem; }
-.nav-links { display: flex; gap: 2.5rem; list-style: none; }
-.nav-links a {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--text-mid);
-  text-decoration: none; transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--gold); }
-.nav-cta {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 0.55rem 1.2rem;
-  border: 1px solid var(--gold);
-  color: var(--gold); text-decoration: none;
-  transition: background 0.2s, color 0.2s;
-}
-.nav-cta:hover { background: var(--gold); color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
 
-/* HERO */
-.hero {
-  min-height: 100vh;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  padding: 0 3rem;
-  border-bottom: 1px solid var(--rule);
-  position: relative; overflow: hidden;
-}
-.hero-bg {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 50% at 75% 40%, rgba(30,45,69,0.25) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 20% 70%, rgba(201,168,76,0.04) 0%, transparent 60%);
-}
-.hero-lines {
-  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-}
-.hero-lines::before {
-  content: '';
-  position: absolute;
-  top: 0; right: 20%; bottom: 0;
-  width: 1px; background: var(--rule);
-}
-.hero-lines::after {
-  content: '';
-  position: absolute;
-  top: 0; right: 40%; bottom: 0;
-  width: 1px; background: var(--rule);
-}
-.hero-main {
-  display: flex; flex-direction: column; justify-content: center;
-  padding-top: 8rem;
-  position: relative; z-index: 2;
-}
-.hero-label {
-  display: flex; align-items: center; gap: 1rem;
-  margin-bottom: 2.5rem;
-}
-.hero-label-line {
-  width: 36px; height: 1px; background: var(--gold); opacity: 0.6;
-}
-.hero-label span {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--gold);
-}
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(3.2rem, 6.5vw, 6.5rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  max-width: 14ch;
-  margin-bottom: 2.5rem;
-}
-.hero h1 .italic { font-style: italic; color: var(--gold); }
-.hero-sub {
-  max-width: 46ch;
-  color: var(--text-mid);
-  font-size: 15px; line-height: 1.85;
-  font-weight: 300;
-  margin-bottom: 3rem;
-  border-left: 2px solid var(--gold);
-  padding-left: 1.25rem;
-}
-.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.btn-primary {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 0.85rem 2rem;
-  background: var(--gold); color: var(--ink);
-  text-decoration: none; font-weight: 500;
-  transition: opacity 0.2s;
-}
-.btn-primary:hover { opacity: 0.85; }
-.btn-ghost {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 0.85rem 2rem;
-  border: 1px solid var(--rule2); color: var(--text-mid);
-  text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
-}
-.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1.5px solid var(--grey-border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 6%;
+    height: 60px;
+  }
+  .nav-brand { font-size: 1.1rem; font-weight: 700; color: var(--navy); letter-spacing: 0.03em; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: 0.82rem; color: var(--grey-mid); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--navy-mid); }
+  .nav-cta {
+    border: 1.5px solid var(--navy-mid); color: var(--navy-mid);
+    font-size: 0.82rem; font-weight: 600;
+    padding: 7px 18px; border-radius: 5px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--navy-mid); color: var(--white); }
+  .nav-menu-btn { display: none; background: none; border: none; cursor: pointer; font-size: 1.4rem; color: var(--navy); }
 
-/* HERO BOTTOM BAR */
-.hero-bottom {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--rule);
-  position: relative; z-index: 2;
-}
-.hero-stat {
-  padding: 2rem 0;
-  border-right: 1px solid var(--rule);
-}
-.hero-stat:first-child { padding-left: 0; }
-.hero-stat:last-child { border-right: none; padding-right: 0; }
-.stat-val {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.4rem; font-weight: 600;
-  color: var(--gold); line-height: 1;
-  margin-bottom: 0.4rem;
-}
-.stat-desc {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--text-low);
-  line-height: 1.5;
-}
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 6% 60px;
+    background: var(--white);
+    border-bottom: 1px solid var(--grey-border);
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--blue-acc); font-weight: 600; margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15; color: var(--navy);
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: normal; color: var(--navy-mid); }
+  .hero-sub {
+    font-size: 1rem; color: var(--grey-dark); max-width: 620px;
+    line-height: 1.7; margin-bottom: 32px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn-primary {
+    background: var(--navy-mid); color: var(--white);
+    font-size: 0.88rem; font-weight: 600;
+    padding: 12px 24px; border-radius: 5px;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--navy); }
+  .btn-outline {
+    border: 1.5px solid var(--grey-border); color: var(--grey-dark);
+    font-size: 0.88rem; padding: 12px 24px; border-radius: 5px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--navy-mid); color: var(--navy-mid); }
 
-/* SECTION WRAPPER */
-.section { padding: 6rem 3rem; border-bottom: 1px solid var(--rule); }
-.section-meta {
-  display: flex; align-items: center; gap: 1.25rem;
-  margin-bottom: 4rem;
-}
-.section-num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px; color: var(--text-low); letter-spacing: 0.1em;
-}
-.section-rule { flex: 0 0 40px; height: 1px; background: var(--rule2); }
-.section-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-  font-weight: 400; letter-spacing: -0.01em;
-  color: var(--text);
-}
-.section-title em { font-style: italic; color: var(--gold); }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .stat {
+    background: var(--grey-light); border-radius: 8px;
+    padding: 18px 16px; text-align: center;
+  }
+  .stat-num { font-size: 2rem; font-weight: 700; color: var(--navy); line-height: 1; }
+  .stat-lbl { font-size: 0.72rem; color: var(--grey-mid); margin-top: 6px; line-height: 1.4; white-space: pre-line; }
 
-/* PHILOSOPHY (ABOUT) */
-.philosophy-grid {
-  display: grid; grid-template-columns: 5fr 4fr; gap: 5rem; align-items: start;
-}
-.philosophy-text .lead {
-  font-family: 'Libre Baskerville', serif;
-  font-size: 1.15rem; line-height: 1.85; font-weight: 400;
-  color: var(--text); margin-bottom: 2rem;
-}
-.philosophy-text .lead em { font-style: italic; color: var(--gold); }
-.philosophy-text p {
-  color: var(--text-mid); font-size: 14px; line-height: 1.85;
-  margin-bottom: 1.1rem; font-weight: 300;
-}
-.pull-quote {
-  margin: 2.5rem 0;
-  padding: 1.5rem 0 1.5rem 1.5rem;
-  border-left: 2px solid var(--gold);
-  font-family: 'Playfair Display', serif;
-  font-size: 1.05rem; font-style: italic;
-  color: var(--text-mid); line-height: 1.7;
-}
+  /* ── SECTIONS ── */
+  .section { padding: 64px 6%; }
+  .section:nth-child(even) { background: var(--bg); }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--grey-mid); margin-bottom: 6px;
+  }
+  .section h2 { font-size: 1.75rem; color: var(--navy); margin-bottom: 36px; }
+  .section h2 em { font-style: normal; color: var(--navy-mid); }
 
-/* CREDENTIALS PANEL */
-.credentials {
-  background: var(--ink2);
-  border: 1px solid var(--rule);
-  padding: 0;
-}
-.cred-header {
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--rule);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--gold);
-}
-.cred-item {
-  display: flex; flex-direction: column;
-  padding: 1.1rem 1.5rem;
-  border-bottom: 1px solid var(--rule);
-  transition: background 0.2s;
-}
-.cred-item:last-child { border-bottom: none; }
-.cred-item:hover { background: var(--gold-dim2); }
-.cred-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--text-low); margin-bottom: 0.35rem;
-}
-.cred-value { font-size: 13px; color: var(--text); font-weight: 300; line-height: 1.45; }
-.cred-sub { font-size: 11px; color: var(--text-mid); margin-top: 0.2rem; }
+  /* ── PHILOSOPHY ── */
+  .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .philosophy-text p { color: var(--grey-dark); font-size: 0.95rem; line-height: 1.75; margin-bottom: 16px; }
+  .philosophy-quote {
+    border-left: 3px solid var(--navy-mid);
+    padding: 14px 20px; margin: 24px 0;
+    background: var(--grey-light); border-radius: 0 6px 6px 0;
+    font-size: 0.9rem; color: var(--navy-mid); font-style: italic; line-height: 1.6;
+  }
+  .profile-table { width: 100%; border-collapse: collapse; }
+  .profile-table td { padding: 10px 0; border-bottom: 0.5px solid var(--grey-border); font-size: 0.83rem; vertical-align: top; }
+  .profile-table td:first-child { color: var(--grey-mid); font-weight: 600; width: 38%; padding-right: 12px; }
+  .profile-table td:last-child { color: var(--grey-dark); }
+  .profile-table tr:last-child td { border-bottom: none; }
 
-/* EXPERIENCE */
-.exp-entry {
-  display: grid; grid-template-columns: 200px 1fr;
-  gap: 4rem;
-  padding: 3rem 0;
-  border-bottom: 1px solid var(--rule);
-  position: relative;
-}
-.exp-entry:first-child { padding-top: 0; }
-.exp-entry:last-child { border-bottom: none; padding-bottom: 0; }
-.exp-left {}
-.exp-period {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px; letter-spacing: 0.08em;
-  color: var(--text-low); margin-bottom: 0.5rem;
-}
-.exp-org {
-  font-size: 13px; color: var(--text-mid); margin-bottom: 0.75rem; font-weight: 300;
-}
-.exp-tag {
-  display: inline-block;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid rgba(74,158,255,0.25);
-  color: var(--gold); background: var(--gold-dim2);
-}
-.exp-role {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.3rem; font-weight: 400;
-  color: var(--text); margin-bottom: 1rem;
-  letter-spacing: -0.01em;
-}
-.exp-body {
-  font-family: 'Libre Baskerville', serif;
-  font-size: 13px; line-height: 1.85;
-  color: var(--text-mid); margin-bottom: 1.25rem;
-}
-.exp-points { list-style: none; }
-.exp-points li {
-  display: flex; gap: 0.9rem;
-  font-size: 13px; color: var(--text-low);
-  padding: 0.45rem 0;
-  border-top: 1px solid var(--rule);
-  line-height: 1.6;
-}
-.exp-points li::before {
-  content: '—';
-  color: var(--gold); opacity: 0.5;
-  flex-shrink: 0; margin-top: 0.05rem;
-  font-size: 11px;
-}
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 20px; }
+  .exp-card {
+    background: var(--white); border-radius: 10px;
+    border: 0.5px solid var(--grey-border);
+    padding: 24px 28px;
+    transition: box-shadow 0.2s;
+  }
+  .exp-card:hover { box-shadow: 0 4px 20px rgba(10,22,40,0.08); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+  .exp-role { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+  .exp-period { font-size: 0.78rem; color: var(--grey-mid); white-space: nowrap; margin-left: 12px; }
+  .exp-company { font-size: 0.85rem; color: var(--navy-mid); font-weight: 600; margin-bottom: 10px; }
+  .exp-summary { font-size: 0.88rem; color: var(--grey-dark); line-height: 1.65; margin-bottom: 12px; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .exp-bullets li {
+    font-size: 0.85rem; color: var(--grey-dark);
+    padding-left: 16px; position: relative; line-height: 1.55;
+  }
+  .exp-bullets li::before { content: '·'; position: absolute; left: 4px; color: var(--navy-mid); font-weight: 700; font-size: 1.1rem; top: -1px; }
 
-/* WORK / PROJECTS */
-.work-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  gap: 0;
-  border: 1px solid var(--rule);
-}
-.work-card {
-  padding: 2.25rem;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  transition: background 0.25s;
-  position: relative;
-}
-.work-card:nth-child(2n) { border-right: none; }
-.work-card:nth-last-child(-n+2) { border-bottom: none; }
-.work-card:hover { background: var(--ink2); }
-.work-card.hero-card {
-  grid-column: span 2;
-  background: var(--navy);
-  border-right: none;
-}
-.work-card.hero-card:hover { background: var(--navy-bright); }
-.work-type {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--text-low); margin-bottom: 1rem;
-  display: flex; align-items: center; gap: 0.6rem;
-}
-.work-card.hero-card .work-type { color: rgba(74,158,255,0.7); }
-.work-dot {
-  width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: 0.4;
-}
-.work-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.15rem; font-weight: 400;
-  color: var(--text); margin-bottom: 0.8rem;
-  letter-spacing: -0.01em; line-height: 1.3;
-}
-.work-card.hero-card h3 { font-size: 1.5rem; }
-.work-card p { font-size: 13px; color: var(--text-mid); line-height: 1.75; font-weight: 300; margin-bottom: 1.5rem; }
-.work-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.chip {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px; letter-spacing: 0.07em;
-  padding: 0.25rem 0.65rem;
-  border: 1px solid var(--rule2);
-  color: var(--text-low);
-}
-.work-card.hero-card .chip { border-color: rgba(74,158,255,0.2); color: rgba(74,158,255,0.7); }
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .project-card {
+    background: var(--white); border-radius: 10px;
+    border: 0.5px solid var(--grey-border);
+    padding: 24px; display: flex; flex-direction: column;
+    transition: box-shadow 0.2s;
+  }
+  .project-card:hover { box-shadow: 0 4px 20px rgba(10,22,40,0.08); }
+  .project-badge {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--navy-mid); background: var(--grey-light);
+    padding: 4px 10px; border-radius: 3px; display: inline-block; margin-bottom: 12px; width: fit-content;
+  }
+  .project-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
+  .project-desc { font-size: 0.85rem; color: var(--grey-dark); line-height: 1.65; flex: 1; margin-bottom: 16px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.72rem; padding: 3px 9px; border-radius: 3px; font-weight: 600;
+    background: var(--grey-light); color: var(--navy-mid);
+    border: 0.5px solid var(--grey-border);
+  }
 
-/* IMPACT NUMBERS */
-.impact-row {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  border: 1px solid var(--rule);
-  margin-top: 3rem;
-}
-.impact-cell {
-  padding: 2.5rem 2rem;
-  border-right: 1px solid var(--rule);
-  position: relative; overflow: hidden;
-}
-.impact-cell:last-child { border-right: none; }
-.impact-cell::before {
-  content: '';
-  position: absolute; bottom: 0; left: 0; right: 0;
-  height: 2px; background: var(--gold); opacity: 0.15;
-}
-.impact-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 3rem; font-weight: 600; color: var(--gold);
-  line-height: 1; margin-bottom: 0.5rem;
-}
-.impact-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase;
-  color: var(--text-low); line-height: 1.5;
-}
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .skill-group {
+    background: var(--white); border-radius: 10px;
+    border: 0.5px solid var(--grey-border); padding: 20px;
+  }
+  .skill-group-title {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--navy-mid); margin-bottom: 14px; padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--grey-border);
+  }
+  .skill-item {
+    font-size: 0.85rem; color: var(--grey-dark);
+    padding: 5px 0; border-bottom: 0.5px solid var(--grey-border);
+  }
+  .skill-item:last-child { border-bottom: none; }
 
-/* CAPABILITIES / SKILLS */
-.cap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--rule); }
-.cap-col {
-  border-right: 1px solid var(--rule);
-  padding-bottom: 1px;
-}
-.cap-col:last-child { border-right: none; }
-.cap-head {
-  padding: 1.1rem 1.5rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--ink2);
-}
-.cap-head span {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--gold);
-}
-.cap-item {
-  padding: 0.75rem 1.5rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: 13px; color: var(--text-mid); font-weight: 300;
-  transition: color 0.15s, background 0.15s;
-}
-.cap-item:hover { color: var(--text); background: var(--gold-dim2); }
-.cap-item:last-child { border-bottom: none; }
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .contact-intro h3 { font-size: 1.3rem; color: var(--navy); margin-bottom: 12px; }
+  .contact-intro h3 em { font-style: normal; color: var(--navy-mid); }
+  .contact-intro p { font-size: 0.92rem; color: var(--grey-dark); line-height: 1.7; margin-bottom: 20px; }
+  .contact-cta {
+    display: inline-block;
+    background: var(--navy-mid); color: var(--white);
+    font-size: 0.9rem; font-weight: 600;
+    padding: 13px 28px; border-radius: 5px;
+    transition: background 0.2s;
+  }
+  .contact-cta:hover { background: var(--navy); }
+  .contact-details { display: flex; flex-direction: column; gap: 0; }
+  .contact-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 13px 0; border-bottom: 0.5px solid var(--grey-border);
+    font-size: 0.88rem;
+  }
+  .contact-row:first-child { border-top: 0.5px solid var(--grey-border); }
+  .contact-row-label { color: var(--grey-mid); font-weight: 600; }
+  .contact-row-val { color: var(--navy-mid); font-weight: 500; }
+  .contact-row-val a { color: var(--navy-mid); }
+  .contact-row-val a:hover { text-decoration: underline; }
 
-/* CONTACT */
-.contact-layout {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
-}
-.contact-headline {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2rem, 3.5vw, 3rem);
-  font-weight: 400; line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--text); margin-bottom: 1.5rem;
-}
-.contact-headline em { font-style: italic; color: var(--gold); }
-.contact-body {
-  font-size: 14px; color: var(--text-mid);
-  line-height: 1.85; font-weight: 300;
-  margin-bottom: 2rem; max-width: 42ch;
-}
-.contact-table { width: 100%; border-collapse: collapse; }
-.contact-table tr { border-top: 1px solid var(--rule); }
-.contact-table tr:last-child { border-bottom: 1px solid var(--rule); }
-.contact-table td {
-  padding: 1rem 0;
-  font-size: 13px; vertical-align: middle;
-}
-.contact-table .ct-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--text-low); width: 100px;
-}
-.contact-table .ct-val { color: var(--text-mid); font-weight: 300; }
-.contact-table .ct-arrow {
-  text-align: right; color: var(--gold); opacity: 0.5;
-  font-family: 'IBM Plex Mono', monospace; font-size: 12px;
-}
-.contact-table a { color: inherit; text-decoration: none; }
-.contact-table tr:hover .ct-val { color: var(--gold); }
-.contact-table tr:hover .ct-arrow { opacity: 1; }
+  /* ── FOOTER ── */
+  footer {
+    background: var(--grey-light); border-top: 1.5px solid var(--grey-border);
+    padding: 28px 6%; text-align: center;
+  }
+  footer p { font-size: 0.8rem; color: var(--grey-mid); }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-top: 10px; }
+  .footer-links a { font-size: 0.8rem; color: var(--navy-mid); font-weight: 600; }
+  .footer-links a:hover { text-decoration: underline; }
 
-/* FOOTER */
-footer {
-  padding: 1.5rem 3rem;
-  display: flex; justify-content: space-between; align-items: center;
-  border-top: 1px solid var(--rule);
-}
-footer span {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--text-low);
-}
-.footer-mark {
-  font-family: 'Playfair Display', serif;
-  font-size: 13px; color: var(--text-low);
-  font-style: italic;
-}
-
-/* ANIMATIONS */
-@keyframes fadeIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-.hero-label  { animation: fadeIn 0.7s ease 0.1s both; }
-.hero h1     { animation: fadeIn 0.8s ease 0.25s both; }
-.hero-sub    { animation: fadeIn 0.7s ease 0.45s both; }
-.hero-actions{ animation: fadeIn 0.7s ease 0.6s both; }
-.hero-bottom { animation: fadeIn 0.6s ease 0.75s both; }
-
-/* RESPONSIVE */
-@media (max-width: 900px) {
-  nav { padding: 1.1rem 1.5rem; }
-  .nav-links { display: none; }
-  .hero, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
-  .hero h1 { font-size: 2.8rem; }
-  .hero-bottom { grid-template-columns: repeat(2,1fr); }
-  .hero-stat:nth-child(2) { border-right: none; }
-  .philosophy-grid, .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
-  .work-grid { grid-template-columns: 1fr; }
-  .work-card { border-right: none; border-bottom: 1px solid var(--rule); }
-  .work-card.hero-card { grid-column: 1; }
-  .work-card:last-child { border-bottom: none; }
-  .cap-grid { grid-template-columns: repeat(2,1fr); }
-  .cap-col:nth-child(2) { border-right: none; }
-  .impact-row { grid-template-columns: 1fr; }
-  .impact-cell { border-right: none; border-bottom: 1px solid var(--rule); }
-  .impact-cell:last-child { border-bottom: none; }
-  .exp-entry { grid-template-columns: 1fr; gap: 1rem; }
-  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-}
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-menu-btn { display: block; }
+    .philosophy-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+    .exp-header { flex-direction: column; gap: 4px; }
+    .exp-period { margin-left: 0; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
 </style>
 </head>
 <body>
 
-<div class="cursor" id="cur"></div>
-<div class="cursor-ring" id="ring"></div>
-<div class="top-rule"></div>
-
-<nav>
-  <a class="nav-wordmark" href="#">
-    <span class="name">Manas Apte</span>
-    <span class="role">AI · Analytics · Strategy</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#capabilities">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a class="nav-cta" href="mailto:mapte@umd.edu">Hire Me</a>
+<!-- NAV -->
+<nav id="nav">
+  <span class="nav-brand" id="nav-brand"></span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a id="nav-cta" class="nav-cta" href="#contact">Hire Me</a>
+  <button class="nav-menu-btn" onclick="toggleMenu()">☰</button>
 </nav>
 
-<!-- ═══════════════════ HERO ═══════════════════ -->
-<div class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-lines"></div>
-
-  <div class="hero-main">
-    <div class="hero-label">
-      <span class="hero-label-line"></span>
-      <span>MS Information Systems · UMD Smith · Graduating Dec 2026</span>
-    </div>
-
-    <h1>Problems first.<br/>Technology <span class="italic">second.</span></h1>
-
-    <p class="hero-sub">
-      I sit at the intersection of business strategy and AI engineering.
-      I don't just build models — I identify the right problem, architect the right solution,
-      and deliver it. From requirement gathering to production deployment,
-      I own the full cycle.
-    </p>
-
-    <div class="hero-actions">
-      <a class="btn-primary" href="#work">View My Work</a>
-      <a class="btn-ghost" href="#contact">Let's Talk</a>
-      <a class="btn-ghost" href="https://linkedin.com/in/manasapte" target="_blank">LinkedIn ↗</a>
-    </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow" id="hero-eyebrow"></div>
+  <h1 id="hero-title"></h1>
+  <p class="hero-sub" id="hero-sub"></p>
+  <div class="hero-btns">
+    <a href="#work" class="btn-primary">View My Work</a>
+    <a href="#contact" class="btn-outline">Let's Talk</a>
+    <a href="https://linkedin.com/in/manasapte" target="_blank" class="btn-outline">LinkedIn ↗</a>
   </div>
+  <div class="stats-grid" id="stats-grid"></div>
+</section>
 
-  <div class="hero-bottom">
-    <div class="hero-stat">
-      <div class="stat-val">2+</div>
-      <div class="stat-desc">Years AI<br/>Engineering</div>
-    </div>
-    <div class="hero-stat" style="padding-left:2rem;">
-      <div class="stat-val">4</div>
-      <div class="stat-desc">Flagship AI<br/>Products Shipped</div>
-    </div>
-    <div class="hero-stat" style="padding-left:2rem;">
-      <div class="stat-val">20+</div>
-      <div class="stat-desc">Enterprise<br/>Clients Impacted</div>
-    </div>
-    <div class="hero-stat" style="padding-left:2rem; border-right: none;">
-      <div class="stat-val">★</div>
-      <div class="stat-desc">Rising Star Award<br/>· AGA Finalist 2026</div>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<!-- ABOUT -->
 <section class="section" id="about">
-  <div class="section-meta">
-    <span class="section-num">§ 01</span>
-    <span class="section-rule"></span>
-    <h2 class="section-title">Approach &amp; <em>Philosophy</em></h2>
-  </div>
+  <div class="section-label">§ 01</div>
+  <h2>Approach & <em>Philosophy</em></h2>
   <div class="philosophy-grid">
-    <div class="philosophy-text">
-      <p class="lead">
-        Most people treat AI like a hammer looking for nails.
-        I treat it like a <em>consultant's toolkit</em> — something you pick up only after you've understood the problem deeply.
-      </p>
-      <p>
-        At Actin Technologies, I joined as an intern and became their first AI team member within weeks — not because I knew every framework, but because I could sit across from a client, map their operational pain, and translate it into something buildable. That combination of structured thinking and technical depth is what I bring to every engagement.
-      </p>
-      <p>
-        I built Brainwave — a multi-agent enterprise intelligence platform integrating SAP, Zoho, and Salesforce — from whiteboard to production. I built a GraphRAG maintenance assistant that handled relationship-dense industrial data that naive vector search couldn't touch. Each project started not with a model choice, but with a business question.
-      </p>
-      <div class="pull-quote">
-        "The best AI solutions come from people who understand both the boardroom conversation and the database schema."
-      </div>
-      <p>
-        Now at UMD Smith, I'm formalizing that instinct — studying systems analysis, data strategy, and the organizational dynamics that determine whether an AI initiative succeeds or quietly dies in a sandbox.
-      </p>
-    </div>
-    <div class="credentials">
-      <div class="cred-header">Profile Brief</div>
-      <div class="cred-item">
-        <span class="cred-label">Current</span>
-        <span class="cred-value">MS Information Systems</span>
-        <span class="cred-sub">UMD Smith School of Business · Dec 2026</span>
-      </div>
-      <div class="cred-item">
-        <span class="cred-label">Prior Role</span>
-        <span class="cred-value">AI Engineer — Actin Technologies</span>
-        <span class="cred-sub">First AI hire · Full-cycle ownership · 2 years</span>
-      </div>
-      <div class="cred-item">
-        <span class="cred-label">Education</span>
-        <span class="cred-value">B.E. Computer Science · 2023</span>
-        <span class="cred-sub">President, ACES — led 100+ person events</span>
-      </div>
-      <div class="cred-item">
-        <span class="cred-label">Recognition</span>
-        <span class="cred-value">Rising Star Award</span>
-        <span class="cred-sub">Certificate of Appreciation · Client Engagement</span>
-      </div>
-      <div class="cred-item">
-        <span class="cred-label">Competition</span>
-        <span class="cred-value">AGA Datathon 2026 — Finalist</span>
-        <span class="cred-sub">Association of Government Accountants · National</span>
-      </div>
-      <div class="cred-item">
-        <span class="cred-label">Target Roles</span>
-        <span class="cred-value">AI/ML · Data Engineering · Analytics Strategy</span>
-        <span class="cred-sub">Open to Summer / Fall 2026 internships</span>
-      </div>
+    <div class="philosophy-text" id="philosophy-text"></div>
+    <div>
+      <table class="profile-table" id="profile-table"></table>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════ EXPERIENCE ═══════════════════ -->
+<!-- EXPERIENCE -->
 <section class="section" id="experience">
-  <div class="section-meta">
-    <span class="section-num">§ 02</span>
-    <span class="section-rule"></span>
-    <h2 class="section-title">Professional <em>Record</em></h2>
-  </div>
-
-  <div class="exp-entry">
-    <div class="exp-left">
-      <div class="exp-period">Aug 2023 – Jun 2025</div>
-      <div class="exp-org">Actin Technologies</div>
-      <span class="exp-tag">Full-time · AI Team</span>
-    </div>
-    <div>
-      <div class="exp-role">AI Engineer</div>
-      <p class="exp-body">
-        First AI hire at an enterprise software company serving 20+ clients. Owned the complete product lifecycle — requirement gathering, stakeholder alignment, architecture, development, and client-facing delivery — across four production AI systems.
-      </p>
-      <ul class="exp-points">
-        <li>Architected Brainwave: multi-agent enterprise intelligence platform unifying SAP, Zoho CRM, and Salesforce into a ClickHouse data layer</li>
-        <li>Built a GraphRAG Maintenance Assistant enabling natural-language queries over complex industrial knowledge graphs</li>
-        <li>Delivered a Medical Document Intelligence system combining OCR, layout analysis, and LLM extraction for healthcare clients</li>
-        <li>Shipped an Automated Meter Reading pipeline using computer vision for utility industry clients</li>
-        <li>Awarded Rising Star Award and Certificate of Appreciation for exceptional client engagement</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="exp-entry">
-    <div class="exp-left">
-      <div class="exp-period">Jan – Aug 2023</div>
-      <div class="exp-org">Actin Technologies</div>
-      <span class="exp-tag">Intern → Offer</span>
-    </div>
-    <div>
-      <div class="exp-role">Project Intern — Data Analytics</div>
-      <p class="exp-body">
-        Joined on a data analytics module engagement. Demonstrated enough depth to be offered a full-time AI engineering role within weeks — becoming the company's first dedicated AI team member.
-      </p>
-      <ul class="exp-points">
-        <li>Built analytics dashboards and pipelines surfacing operational insights for enterprise clients</li>
-        <li>Worked directly with stakeholders to translate business problems into technical specifications</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="exp-entry">
-    <div class="exp-left">
-      <div class="exp-period">Jan 2026 – Dec 2026</div>
-      <div class="exp-org">UMD Smith School</div>
-      <span class="exp-tag">Graduate</span>
-    </div>
-    <div>
-      <div class="exp-role">MS Information Systems</div>
-      <p class="exp-body">
-        Formalizing the link between systems thinking and AI strategy. Coursework spans distributed databases, systems analysis and design, and the organizational dynamics of enterprise technology.
-      </p>
-      <ul class="exp-points">
-        <li>Built Hospital Management System graph database app: Neo4j + Streamlit + PyVis with full CRUD operations</li>
-        <li>Completed advanced MongoDB and relational modeling projects across database engineering coursework</li>
-        <li>AGA Datathon 2026 National Finalist</li>
-      </ul>
-    </div>
-  </div>
+  <div class="section-label">§ 02</div>
+  <h2>Professional <em>Record</em></h2>
+  <div class="exp-list" id="exp-list"></div>
 </section>
 
-<!-- ═══════════════════ WORK ═══════════════════ -->
+<!-- WORK -->
 <section class="section" id="work">
-  <div class="section-meta">
-    <span class="section-num">§ 03</span>
-    <span class="section-rule"></span>
-    <h2 class="section-title">Selected <em>Work</em></h2>
-  </div>
-
-  <div class="work-grid">
-    <div class="work-card hero-card">
-      <div class="work-type"><span class="work-dot"></span>Flagship · Multi-Agent Platform · Enterprise AI</div>
-      <h3>Brainwave — Enterprise Intelligence Platform</h3>
-      <p>
-        A multi-agent system that gives enterprise teams a single natural-language interface across their entire software stack. Agents handle query routing, cross-system data retrieval, synthesis, and insight delivery. The core challenge was not the model — it was designing the data architecture: unifying SAP ERP, Zoho CRM, and Salesforce into a ClickHouse backend that could respond in milliseconds at enterprise scale.
-      </p>
-      <div class="work-chips">
-        <span class="chip">Multi-Agent Orchestration</span>
-        <span class="chip">ClickHouse</span>
-        <span class="chip">SAP · Zoho · Salesforce</span>
-        <span class="chip">LangChain</span>
-        <span class="chip">Python</span>
-        <span class="chip">FastAPI</span>
-        <span class="chip">Enterprise Integration</span>
-      </div>
-    </div>
-
-    <div class="work-card">
-      <div class="work-type"><span class="work-dot"></span>Knowledge Graph · RAG</div>
-      <h3>GraphRAG Maintenance Assistant</h3>
-      <p>
-        Industrial equipment maintenance has relationship-dense knowledge that vector search fundamentally can't navigate — failure modes connect to components connect to procedures. GraphRAG lets users query this graph in natural language with retrieval that respects the structure of the domain, not just surface similarity.
-      </p>
-      <div class="work-chips">
-        <span class="chip">GraphRAG</span>
-        <span class="chip">Neo4j</span>
-        <span class="chip">LLM Engineering</span>
-        <span class="chip">Python</span>
-      </div>
-    </div>
-
-    <div class="work-card">
-      <div class="work-type"><span class="work-dot"></span>Document Intelligence · Healthcare</div>
-      <h3>Medical Document Intelligence</h3>
-      <p>
-        End-to-end pipeline extracting structured data from unstructured medical documents across healthcare clients — combining OCR, layout analysis, and LLM-based entity extraction to reduce manual processing time and error rates significantly.
-      </p>
-      <div class="work-chips">
-        <span class="chip">OCR + Layout Analysis</span>
-        <span class="chip">LLM Extraction</span>
-        <span class="chip">Document AI</span>
-        <span class="chip">Python</span>
-      </div>
-    </div>
-
-    <div class="work-card">
-      <div class="work-type"><span class="work-dot"></span>Computer Vision · Utilities</div>
-      <h3>Automated Meter Reading Pipeline</h3>
-      <p>
-        CV-based pipeline for automatic utility meter reading from field images. Handles varied lighting, meter types, and angles in real production environments — turning a labor-intensive manual process into an automated data pipeline.
-      </p>
-      <div class="work-chips">
-        <span class="chip">Computer Vision</span>
-        <span class="chip">OCR</span>
-        <span class="chip">AWS</span>
-        <span class="chip">Image Pipeline</span>
-      </div>
-    </div>
-
-    <div class="work-card">
-      <div class="work-type"><span class="work-dot"></span>Graph DB · Academic</div>
-      <h3>Hospital Management System</h3>
-      <p>
-        Graph database application modeling complex hospital entity relationships — patients, doctors, departments, diagnoses, and treatments. Interactive Streamlit UI with PyVis graph visualization for exploring the knowledge graph dynamically.
-      </p>
-      <div class="work-chips">
-        <span class="chip">Neo4j</span>
-        <span class="chip">Streamlit</span>
-        <span class="chip">PyVis</span>
-        <span class="chip">Python</span>
-      </div>
-    </div>
-
-    <div class="work-card">
-      <div class="work-type"><span class="work-dot"></span>Data Science · Competition</div>
-      <h3>AGA Datathon 2026 — Finalist</h3>
-      <p>
-        National finalist in the Association of Government Accountants' data challenge, applying analytics and data science methods to government financial data problems under competitive, time-constrained conditions.
-      </p>
-      <div class="work-chips">
-        <span class="chip">Data Science</span>
-        <span class="chip">Analytics</span>
-        <span class="chip">Gov. Finance Data</span>
-        <span class="chip">Python</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="impact-row">
-    <div class="impact-cell">
-      <div class="impact-num">20+</div>
-      <div class="impact-label">Enterprise clients<br/>served in production</div>
-    </div>
-    <div class="impact-cell">
-      <div class="impact-num">4</div>
-      <div class="impact-label">AI products shipped<br/>end-to-end</div>
-    </div>
-    <div class="impact-cell">
-      <div class="impact-num">1st</div>
-      <div class="impact-label">AI hire at<br/>Actin Technologies</div>
-    </div>
-  </div>
+  <div class="section-label">§ 03</div>
+  <h2>Selected <em>Work</em></h2>
+  <div class="projects-grid" id="projects-grid"></div>
 </section>
 
-<!-- ═══════════════════ CAPABILITIES ═══════════════════ -->
-<section class="section" id="capabilities">
-  <div class="section-meta">
-    <span class="section-num">§ 04</span>
-    <span class="section-rule"></span>
-    <h2 class="section-title">Capabilities &amp; <em>Stack</em></h2>
-  </div>
-  <div class="cap-grid">
-    <div class="cap-col">
-      <div class="cap-head"><span>AI / LLM</span></div>
-      <div class="cap-item">Multi-Agent Systems</div>
-      <div class="cap-item">RAG · GraphRAG</div>
-      <div class="cap-item">LLM Engineering</div>
-      <div class="cap-item">LangChain · LangGraph</div>
-      <div class="cap-item">Prompt Engineering</div>
-      <div class="cap-item">Document AI · OCR</div>
-      <div class="cap-item">Computer Vision</div>
-    </div>
-    <div class="cap-col">
-      <div class="cap-head"><span>Data Engineering</span></div>
-      <div class="cap-item">Python (advanced)</div>
-      <div class="cap-item">SQL · PostgreSQL</div>
-      <div class="cap-item">ClickHouse</div>
-      <div class="cap-item">MongoDB · PyMongo</div>
-      <div class="cap-item">Neo4j (Graph DB)</div>
-      <div class="cap-item">ETL Pipeline Design</div>
-      <div class="cap-item">FastAPI · REST APIs</div>
-    </div>
-    <div class="cap-col">
-      <div class="cap-head"><span>Strategy / Analysis</span></div>
-      <div class="cap-item">Requirements Engineering</div>
-      <div class="cap-item">Stakeholder Management</div>
-      <div class="cap-item">Systems Analysis &amp; Design</div>
-      <div class="cap-item">Business Case Development</div>
-      <div class="cap-item">Process Modeling · DFDs</div>
-      <div class="cap-item">Cost-Benefit Analysis</div>
-      <div class="cap-item">Client Engagement</div>
-    </div>
-    <div class="cap-col">
-      <div class="cap-head"><span>Tools &amp; Cloud</span></div>
-      <div class="cap-item">AWS</div>
-      <div class="cap-item">Git · GitHub</div>
-      <div class="cap-item">Streamlit</div>
-      <div class="cap-item">Agile · SDLC</div>
-      <div class="cap-item">Tableau · Power BI</div>
-      <div class="cap-item">Jupyter · VSCode</div>
-      <div class="cap-item">SAP · Zoho · Salesforce</div>
-    </div>
-  </div>
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-label">§ 04</div>
+  <h2>Capabilities & <em>Stack</em></h2>
+  <div class="skills-grid" id="skills-grid"></div>
 </section>
 
-<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<!-- CONTACT -->
 <section class="section" id="contact">
-  <div class="section-meta">
-    <span class="section-num">§ 05</span>
-    <span class="section-rule"></span>
-    <h2 class="section-title">Get In <em>Touch</em></h2>
-  </div>
-  <div class="contact-layout">
-    <div>
-      <h3 class="contact-headline">Let's work on something that <em>matters.</em></h3>
-      <p class="contact-body">
-        I'm actively looking for Summer / Fall 2026 internships in AI/ML engineering, data engineering, analytics strategy, or BA/consulting roles. If you're working on a real problem and need someone who thinks before they code — let's talk.
-      </p>
-      <a class="btn-primary" href="mailto:mapte@umd.edu">Send a note →</a>
+  <div class="section-label">§ 05</div>
+  <h2>Get In <em>Touch</em></h2>
+  <div class="contact-grid">
+    <div class="contact-intro">
+      <h3>Let's work on something that <em>matters.</em></h3>
+      <p id="contact-note"></p>
+      <a id="contact-cta" class="contact-cta" href="#">Send a note →</a>
     </div>
-    <div>
-      <table class="contact-table">
-        <tr>
-          <td class="ct-label">Email</td>
-          <td class="ct-val"><a href="mailto:mapte@umd.edu">mapte@umd.edu</a></td>
-          <td class="ct-arrow">↗</td>
-        </tr>
-        <tr>
-          <td class="ct-label">LinkedIn</td>
-          <td class="ct-val"><a href="https://linkedin.com/in/manasapte" target="_blank">linkedin.com/in/manasapte</a></td>
-          <td class="ct-arrow">↗</td>
-        </tr>
-        <tr>
-          <td class="ct-label">GitHub</td>
-          <td class="ct-val"><a href="https://github.com/manasapte" target="_blank">github.com/manasapte</a></td>
-          <td class="ct-arrow">↗</td>
-        </tr>
-        <tr>
-          <td class="ct-label">Location</td>
-          <td class="ct-val">College Park, Maryland</td>
-          <td class="ct-arrow">—</td>
-        </tr>
-        <tr>
-          <td class="ct-label">Resume</td>
-          <td class="ct-val"><a href="#">Download PDF</a></td>
-          <td class="ct-arrow">↓</td>
-        </tr>
-      </table>
-    </div>
+    <div class="contact-details" id="contact-details"></div>
   </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
-  <span>© 2026 Manas Apte</span>
-  <span class="footer-mark">Problems first. Technology second.</span>
-  <span>Hosted on GitHub Pages</span>
+  <p id="footer-copy"></p>
+  <div class="footer-links" id="footer-links"></div>
 </footer>
 
 <script>
-  const cur = document.getElementById('cur');
-  const ring = document.getElementById('ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  function animCursor() {
-    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
-    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(animCursor);
+/* ── Render everything from CONFIG ── */
+
+document.title = CONFIG.name + " — Portfolio";
+document.getElementById("page-title").textContent = CONFIG.name + " — Portfolio";
+document.body.style.setProperty("--site-font", `'${CONFIG.font}'`);
+
+document.getElementById("nav-brand").textContent = CONFIG.name;
+document.getElementById("nav-cta").href = "mailto:" + CONFIG.email;
+
+document.getElementById("hero-eyebrow").textContent = CONFIG.eyebrow;
+document.getElementById("hero-title").innerHTML = CONFIG.heroTitle;
+document.getElementById("hero-sub").textContent = CONFIG.heroSub;
+
+/* Stats */
+const statsEl = document.getElementById("stats-grid");
+CONFIG.stats.forEach(s => {
+  statsEl.innerHTML += `<div class="stat"><div class="stat-num">${s.num}</div><div class="stat-lbl">${s.label}</div></div>`;
+});
+
+/* Philosophy */
+const philEl = document.getElementById("philosophy-text");
+CONFIG.philosophyParagraphs.forEach(p => {
+  philEl.innerHTML += `<p>${p}</p>`;
+});
+philEl.innerHTML += `<div class="philosophy-quote">"${CONFIG.philosophyQuote}"</div>`;
+
+const profEl = document.getElementById("profile-table");
+CONFIG.philosophyProfile.forEach(row => {
+  profEl.innerHTML += `<tr><td>${row.label}</td><td>${row.value}</td></tr>`;
+});
+
+/* Experience */
+const expEl = document.getElementById("exp-list");
+CONFIG.experience.forEach(e => {
+  const bullets = e.bullets.map(b => `<li>${b}</li>`).join("");
+  expEl.innerHTML += `
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">${e.role}</div>
+          <div class="exp-company">${e.company} <span style="font-weight:400;color:var(--grey-mid)">· ${e.type}</span></div>
+        </div>
+        <div class="exp-period">${e.period}</div>
+      </div>
+      <p class="exp-summary">${e.summary}</p>
+      <ul class="exp-bullets">${bullets}</ul>
+    </div>`;
+});
+
+/* Projects */
+const projEl = document.getElementById("projects-grid");
+CONFIG.projects.forEach(p => {
+  const tags = p.tags.map(t => `<span class="tag">${t}</span>`).join("");
+  projEl.innerHTML += `
+    <div class="project-card">
+      <span class="project-badge">${p.badge}</span>
+      <div class="project-title">${p.title}</div>
+      <p class="project-desc">${p.desc}</p>
+      <div class="tag-row">${tags}</div>
+    </div>`;
+});
+
+/* Skills */
+const skillsEl = document.getElementById("skills-grid");
+CONFIG.skillGroups.forEach(g => {
+  const items = g.items.map(i => `<div class="skill-item">${i}</div>`).join("");
+  skillsEl.innerHTML += `
+    <div class="skill-group">
+      <div class="skill-group-title">${g.title}</div>
+      ${items}
+    </div>`;
+});
+
+/* Contact */
+document.getElementById("contact-note").textContent = CONFIG.hiringNote + ". If you're working on a real problem and need someone who thinks before they code — let's talk.";
+document.getElementById("contact-cta").href = "mailto:" + CONFIG.email;
+const contactEl = document.getElementById("contact-details");
+contactEl.innerHTML = `
+  <div class="contact-row"><span class="contact-row-label">Email</span><span class="contact-row-val"><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></span></div>
+  <div class="contact-row"><span class="contact-row-label">LinkedIn</span><span class="contact-row-val"><a href="${CONFIG.linkedin}" target="_blank">${CONFIG.linkedin.replace("https://","")}</a></span></div>
+  <div class="contact-row"><span class="contact-row-label">GitHub</span><span class="contact-row-val"><a href="${CONFIG.github}" target="_blank">${CONFIG.github.replace("https://","")}</a></span></div>
+  <div class="contact-row"><span class="contact-row-label">Location</span><span class="contact-row-val">${CONFIG.location}</span></div>
+  <div class="contact-row"><span class="contact-row-label">Resume</span><span class="contact-row-val"><a href="${CONFIG.resumeLink}">Download PDF ↓</a></span></div>`;
+
+/* Footer */
+document.getElementById("footer-copy").textContent = `© 2026 ${CONFIG.name} · Problems first. Technology second. · Hosted on GitHub Pages`;
+document.getElementById("footer-links").innerHTML = `
+  <a href="mailto:${CONFIG.email}">Email</a>
+  <a href="${CONFIG.linkedin}" target="_blank">LinkedIn</a>
+  <a href="${CONFIG.github}" target="_blank">GitHub</a>`;
+
+/* Mobile menu toggle */
+function toggleMenu() {
+  const links = document.querySelector(".nav-links");
+  if (links.style.display === "flex") {
+    links.style.display = "none";
+  } else {
+    Object.assign(links.style, {
+      display: "flex", flexDirection: "column", position: "absolute",
+      top: "60px", left: "0", right: "0", background: "var(--white)",
+      borderBottom: "1.5px solid var(--grey-border)", padding: "16px 6%", gap: "14px", zIndex: "99"
+    });
   }
-  animCursor();
-
-  document.querySelectorAll('a, button, .work-card, .cap-item, .cred-item').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cur.style.transform = 'translate(-50%,-50%) scale(2.5)';
-      ring.style.width = '48px'; ring.style.height = '48px';
-      ring.style.borderColor = 'rgba(74,158,255,0.7)';
-    });
-    el.addEventListener('mouseleave', () => {
-      cur.style.transform = 'translate(-50%,-50%) scale(1)';
-      ring.style.width = '32px'; ring.style.height = '32px';
-      ring.style.borderColor = 'rgba(74,158,255,0.4)';
-    });
-  });
+}
 </script>
-
 </body>
 </html>

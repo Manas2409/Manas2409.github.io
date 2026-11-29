@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Manas Apte — AI Engineer</title>
+<meta name="description" content="Manas Apte, AI engineer. I build agents and enterprise AI solutions alongside the people who'll use them, from scoping the real problem to production." />
+<meta property="og:title" content="Manas Apte — AI Engineer" />
+<meta property="og:description" content="I turn vague customer problems into working AI." />
+<meta property="og:type" content="website" />
 
 <!-- ============================================================
      EASY EDIT ZONE — Change anything between the quotes below.
@@ -13,160 +18,156 @@
 const CONFIG = {
 
   /* ---------- THEME ----------
-     Switch between two looks by changing the value below:
-     "light"  →  White background, navy & grey text  (clean, minimal)
-     "dark"   →  Navy background, white text          (bold, dramatic) */
+     "light"  →  White background, navy & grey text
+     "dark"   →  Navy background, white text */
   theme: "light",
 
   /* ---------- FONT ----------
-     Try any Google Font name below, e.g.:
-     "Bahnschrift"  (default — local Windows/Mac font, no import needed)
-     "Roboto Condensed"
-     "IBM Plex Sans"
-     "DM Sans"
-     "Raleway"
-     "Montserrat"
-     If using a Google Font, also update the @import line in <style> below. */
-  font: "Bahnschrift",
+     If you change this to another Google Font, also update the
+     @import line at the top of <style> below. */
+  font: "Montserrat",
 
   /* ---------- PERSONAL INFO ---------- */
-  name:        "Manas Apte",
-  tagline:     "AI · Analytics · Strategy",
-  eyebrow:     "MS Information Systems · UMD Smith · Graduating Dec 2026",
-  heroTitle:   "<i>Problems first.</i><br><i>Technology second.</i>",
-  heroSub:     "I sit at the intersection of business strategy and AI engineering. I don't just build models — I identify the right problem, architect the right solution, and deliver it. From requirement gathering to production deployment, I own the full cycle.",
-  email:       "mapte@umd.edu",
-  linkedin:    "https://linkedin.com/in/manasapte",
-  github:      "https://github.com/manasapte",
-  location:    "College Park, Maryland",
-  resumeLink:  "#",   /* Replace with your resume PDF link */
-  hiringNote:  "Open to Summer / Fall 2026 internships in AI/ML · Data Engineering · Analytics Strategy",
+  name:     "Manas Apte",
+  email:    "manas.apte24@gmail.com",
+  linkedin: "https://linkedin.com/in/manas-apte",
+  github:   "https://github.com/manas2409",
 
-  /* ---------- STATS ---------- */
-  stats: [
-    { num: "2+",  label: "Years AI\nEngineering" },
-    { num: "4",   label: "Flagship AI\nProducts Shipped" },
-    { num: "20+", label: "Enterprise\nClients Impacted" },
-    { num: "★",   label: "Rising Star Award\n· AGA Finalist 2026" },
+  /* ---------- HERO ---------- */
+  hero: {
+    label:    "AI Engineer · Customer-facing",
+    headline: "I turn vague customer problems into working AI.",
+    subhead:  "I build agents and enterprise AI solutions alongside the people who'll use them: scoping the real problem, shipping a working version, and getting it into production. Currently finishing my MS in Information Systems at the University of Maryland (graduating December 2026).",
+    buttons: [
+      { text: "See my work",  href: "#work",    style: "primary" },
+      { text: "Get in touch", href: "#contact", style: "outline" },
+    ],
+  },
+
+  /* ---------- HOW I WORK ---------- */
+  principles: [
+    {
+      title: "Find the real problem",
+      text:  "Customers ask for a solution. I dig until I find the problem, then build for that.",
+    },
+    {
+      title: "Ship a working version fast",
+      text:  "A working proof-of-concept on real data beats a slide deck. I build demos people can use.",
+    },
+    {
+      title: "Take it to production",
+      text:  "Integrations, auth, scoped permissions, audit logs: the unglamorous work that makes AI usable in an enterprise.",
+    },
   ],
 
-  /* ---------- ABOUT / PHILOSOPHY ---------- */
-  philosophyParagraphs: [
-    "Most people treat AI like a hammer looking for nails. I treat it like a consultant's toolkit — something you pick up only after you've understood the problem deeply.",
-    "At Actin Technologies, I joined as an intern and became their first AI team member within weeks — not because I knew every framework, but because I could sit across from a client, map their operational pain, and translate it into something buildable.",
-    "I built Brainwave — a multi-agent enterprise intelligence platform integrating SAP, Zoho, and Salesforce — from whiteboard to production. I built a GraphRAG maintenance assistant that handled relationship-dense industrial data that naive vector search couldn't touch. Each project started not with a model choice, but with a business question.",
-    "Now at UMD Smith, I'm formalizing that instinct — studying systems analysis, data strategy, and the organizational dynamics that determine whether an AI initiative succeeds or quietly dies in a sandbox.",
-  ],
-  philosophyQuote: "The best AI solutions come from people who understand both the boardroom conversation and the database schema.",
-  philosophyProfile: [
-    { label: "Current",     value: "MS Information Systems · UMD Smith School of Business · Dec 2026" },
-    { label: "Prior Role",  value: "AI Engineer — Actin Technologies · First AI hire · Full-cycle ownership · 2 years" },
-    { label: "Education",   value: "B.E. Computer Science · 2023 · President, ACES — led 100+ person events" },
-    { label: "Recognition", value: "Rising Star Award · Certificate of Appreciation · Client Engagement" },
-    { label: "Competition", value: "AGA Datathon 2026 — Finalist · Association of Government Accountants · National" },
-    { label: "Target Roles",value: "AI/ML · Data Engineering · Analytics Strategy · Open to Summer / Fall 2026" },
+  /* ---------- CASE STUDIES ----------
+     Each case study has a list of steps. Use any labels you like
+     (Ask, Reframe, Problem, Built, Outcome...). Steps labelled
+     "Outcome" are highlighted. */
+  caseStudies: [
+    {
+      title: "Camera-based meter reading that won the team's first customer",
+      meta:  "Actin Technologies · Manufacturing · 2023–2025",
+      steps: [
+        { label: "Ask",     text: "A manufacturing client wanted their handwritten meter-reading notebooks digitized." },
+        { label: "Reframe", text: "Digitizing notebooks would preserve a manual, error-prone process. I proposed reading the meters directly with cameras instead." },
+        { label: "Built",   text: "A computer-vision pipeline that reads analog gauges, 7-segment LED displays and engraved text." },
+        { label: "Outcome", text: "Became the first customer for our new 3-person team." },
+      ],
+      tags: ["Computer vision", "OCR", "PyTorch", "Customer discovery"],
+    },
+    {
+      title: "Live call context for an agentic troubleshooting copilot",
+      meta:  "ArtaSupport.ai · Enterprise cloud security · Summer 2026",
+      steps: [
+        { label: "Problem", text: "Support engineers on customer calls needed the copilot to know what was being said in real time." },
+        { label: "Built",   text: "Extended the existing copilot with a live Zoom transcription integration and a per-call LLM context layer in Redis." },
+        { label: "Outcome", text: "Shipped to production for an enterprise cloud-security client." },
+      ],
+      tags: ["Agents", "Redis", "Zoom API", "Production"],
+    },
+    {
+      title: "From screen recording to approved, runnable agent",
+      meta:  "Krama AI · UMD capstone · Aug 2026–present",
+      steps: [
+        { label: "Problem", text: "Non-technical teams know their workflows but can't describe them well enough to automate." },
+        { label: "Built",   text: "I own the agent-generation layer. It compiles approved automation proposals into runnable agents with scoped tool access, plus a connector framework (OAuth2, remote MCP servers, encrypted credentials, audit logging)." },
+        { label: "Outcome", text: "A human-in-the-loop flow running against Canvas LMS. AI drafts, a reviewer approves, and only approved work is written back and verified." },
+      ],
+      tags: ["Agents", "MCP", "OAuth2", "Vision LLMs", "Human-in-the-loop"],
+    },
+    {
+      title: "SalesSignal: multi-agent B2B sales intelligence",
+      meta:  "Side project · Apr–May 2026",
+      steps: [
+        { label: "Problem", text: "Sales teams spend hours researching accounts before outreach." },
+        { label: "Built",   text: "An adaptive multi-agent pipeline that gathers and synthesizes account intelligence for B2B sales." },
+      ],
+      tags: ["LangGraph", "LangChain", "Claude", "Multi-agent"],
+    },
   ],
 
   /* ---------- EXPERIENCE ---------- */
   experience: [
     {
-      role:    "AI Engineer",
-      company: "Actin Technologies",
-      type:    "Full-time · AI Team",
-      period:  "Aug 2023 – Jun 2025",
-      summary: "First AI hire at an enterprise software company serving 20+ clients. Owned the complete product lifecycle — requirement gathering, stakeholder alignment, architecture, development, and client-facing delivery — across four production AI systems.",
-      bullets: [
-        "Architected Brainwave: multi-agent enterprise intelligence platform unifying SAP, Zoho CRM, and Salesforce into a ClickHouse data layer",
-        "Built a GraphRAG Maintenance Assistant enabling natural-language queries over complex industrial knowledge graphs",
-        "Delivered a Medical Document Intelligence system combining OCR, layout analysis, and LLM extraction for healthcare clients",
-        "Shipped an Automated Meter Reading pipeline using computer vision for utility industry clients",
-        "Awarded Rising Star Award and Certificate of Appreciation for exceptional client engagement",
-      ],
+      role:     "Teaching Assistant",
+      company:  "UMD Smith School of Business",
+      location: "",
+      period:   "Fall 2026",
+      desc:     "Statistics and machine learning office hours and grading.",
     },
     {
-      role:    "Project Intern — Data Analytics",
-      company: "Actin Technologies",
-      type:    "Intern → Offer",
-      period:  "Jan – Aug 2023",
-      summary: "Joined on a data analytics module engagement. Demonstrated enough depth to be offered a full-time AI engineering role within weeks — becoming the company's first dedicated AI team member.",
-      bullets: [
-        "Built analytics dashboards and pipelines surfacing operational insights for enterprise clients",
-        "Worked directly with stakeholders to translate business problems into technical specifications",
-      ],
+      role:     "AI Engineering Intern",
+      company:  "ArtaSupport.ai",
+      location: "Remote (San Jose)",
+      period:   "Jun–Aug 2026",
+      desc:     "Extended an agentic troubleshooting copilot for an enterprise cloud-security client; built live call transcription and per-call context, and shipped both to production.",
     },
     {
-      role:    "MS Information Systems",
-      company: "UMD Smith School",
-      type:    "Graduate",
-      period:  "Jan 2026 – Dec 2026",
-      summary: "Formalizing the link between systems thinking and AI strategy. Coursework spans distributed databases, systems analysis and design, and the organizational dynamics of enterprise technology.",
-      bullets: [
-        "Built Hospital Management System graph database app: Neo4j + Streamlit + PyVis with full CRUD operations",
-        "Completed advanced MongoDB and relational modeling projects across database engineering coursework",
-        "AGA Datathon 2026 National Finalist",
-      ],
+      role:     "AI Solutions Engineer",
+      company:  "Actin Technologies",
+      location: "Pune",
+      period:   "Aug 2023–Jul 2025",
+      desc:     "Multi-agent enterprise intelligence platform across ERP, CRM and HRMS; fine-tuned document-AI models for OCR and insurance claims; telemetry anomaly detection. Rising Star Award; mentored 4 interns.",
+    },
+    {
+      role:     "Project Intern",
+      company:  "Kloudq Technologies (now Actin)",
+      location: "",
+      period:   "Aug 2022–May 2023",
+      desc:     "Built a telemetry data-analysis module, porting it from Python to .NET.",
     },
   ],
 
-  /* ---------- PROJECTS ---------- */
-  projects: [
+  /* ---------- EDUCATION ---------- */
+  education: [
     {
-      badge:   "Flagship · Multi-Agent Platform · Enterprise AI",
-      title:   "Brainwave — Enterprise Intelligence Platform",
-      desc:    "A multi-agent system that gives enterprise teams a single natural-language interface across their entire software stack. Agents handle query routing, cross-system data retrieval, synthesis, and insight delivery. The core challenge was not the model — it was designing the data architecture: unifying SAP ERP, Zoho CRM, and Salesforce into a ClickHouse backend that could respond in milliseconds at enterprise scale.",
-      tags:    ["Multi-Agent Orchestration", "ClickHouse", "SAP · Zoho · Salesforce", "LangChain", "Python", "FastAPI"],
+      degree:  "MS, Information Systems",
+      school:  "University of Maryland, College Park · Smith School of Business",
+      period:  "Expected Dec 2026",
+      details: ["GPA 3.88", "AGA Datathon 2026 — National Finalist"],
     },
     {
-      badge:   "Knowledge Graph · RAG",
-      title:   "GraphRAG Maintenance Assistant",
-      desc:    "Industrial equipment maintenance has relationship-dense knowledge that vector search fundamentally can't navigate — failure modes connect to components connect to procedures. GraphRAG lets users query this graph in natural language with retrieval that respects the structure of the domain, not just surface similarity.",
-      tags:    ["GraphRAG", "Neo4j", "LLM Engineering", "Python"],
-    },
-    {
-      badge:   "Document Intelligence · Healthcare",
-      title:   "Medical Document Intelligence",
-      desc:    "End-to-end pipeline extracting structured data from unstructured medical documents across healthcare clients — combining OCR, layout analysis, and LLM-based entity extraction to reduce manual processing time and error rates significantly.",
-      tags:    ["OCR + Layout Analysis", "LLM Extraction", "Document AI", "Python"],
-    },
-    {
-      badge:   "Computer Vision · Utilities",
-      title:   "Automated Meter Reading Pipeline",
-      desc:    "CV-based pipeline for automatic utility meter reading from field images. Handles varied lighting, meter types, and angles in real production environments — turning a labor-intensive manual process into an automated data pipeline.",
-      tags:    ["Computer Vision", "OCR", "AWS", "Image Pipeline"],
-    },
-    {
-      badge:   "Graph DB · Academic",
-      title:   "Hospital Management System",
-      desc:    "Graph database application modeling complex hospital entity relationships — patients, doctors, departments, diagnoses, and treatments. Interactive Streamlit UI with PyVis graph visualization for exploring the knowledge graph dynamically.",
-      tags:    ["Neo4j", "Streamlit", "PyVis", "Python"],
-    },
-    {
-      badge:   "Data Science · Competition",
-      title:   "AGA Datathon 2026 — Finalist",
-      desc:    "National finalist in the Association of Government Accountants' data challenge, applying analytics and data science methods to government financial data problems under competitive, time-constrained conditions.",
-      tags:    ["Data Science", "Analytics", "Gov. Finance Data", "Python"],
+      degree:  "B.E., Computer Science",
+      school:  "Pune University",
+      period:  "2019–2023",
+      details: ["GPA 8.64 / 10"],
     },
   ],
 
   /* ---------- SKILLS ---------- */
   skillGroups: [
-    {
-      title: "AI / LLM",
-      items: ["Multi-Agent Systems", "RAG · GraphRAG", "LLM Engineering", "LangChain · LangGraph", "Prompt Engineering", "Document AI · OCR", "Computer Vision"],
-    },
-    {
-      title: "Data Engineering",
-      items: ["Python (advanced)", "SQL · PostgreSQL", "ClickHouse", "MongoDB · PyMongo", "Neo4j (Graph DB)", "ETL Pipeline Design", "FastAPI · REST APIs"],
-    },
-    {
-      title: "Strategy / Analysis",
-      items: ["Requirements Engineering", "Stakeholder Management", "Systems Analysis & Design", "Business Case Development", "Process Modeling · DFDs", "Cost-Benefit Analysis", "Client Engagement"],
-    },
-    {
-      title: "Tools & Cloud",
-      items: ["AWS", "Git · GitHub", "Streamlit", "Agile · SDLC", "Tableau · Power BI", "Jupyter · VSCode", "SAP · Zoho · Salesforce"],
-    },
+    { title: "AI / ML",          items: ["Agentic AI", "RAG", "Knowledge graphs", "Computer vision & OCR", "PyTorch", "TensorFlow", "Hugging Face"] },
+    { title: "Agent frameworks", items: ["LangChain", "LangGraph", "MCP"] },
+    { title: "Languages",        items: ["Python", "C/C++", "SQL"] },
+    { title: "Infra",            items: ["AWS", "Docker", "FastAPI", "Redis"] },
   ],
+
+  /* ---------- CONTACT ---------- */
+  contact: {
+    heading: "Let's talk",
+    body:    "I'm looking for Forward Deployed Engineer, Solutions Engineer and pre-sales roles where I can build with customers.",
+  },
 
 };
 </script>
@@ -174,18 +175,13 @@ const CONFIG = {
      END OF EASY EDIT ZONE
      ============================================================ -->
 
-<title id="page-title">Portfolio</title>
-
 <style>
-  /* If using a Google Font, replace the @import line below.
-     Example: @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap');
-     Then set CONFIG.font = "Raleway" above. */
-  /* @import url('https://fonts.googleapis.com/css2?family=YOUR_FONT&display=swap'); */
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --navy:       #0A1628;
+    --navy:       #0F2A5E;
     --navy-mid:   #1E3A6E;
     --blue-acc:   #2B5BA8;
     --grey-dark:  #4A5568;
@@ -199,7 +195,7 @@ const CONFIG = {
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: var(--site-font, 'Bahnschrift'), 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-family: var(--site-font, 'Montserrat'), 'Segoe UI', Arial, sans-serif;
     background: var(--white);
     color: var(--navy);
     line-height: 1.6;
@@ -213,13 +209,21 @@ const CONFIG = {
     background: var(--white);
     border-bottom: 1.5px solid var(--grey-border);
     display: flex; justify-content: space-between; align-items: center;
+    gap: 32px;
     padding: 0 6%;
     height: 60px;
   }
-  .nav-brand { font-size: 1.1rem; font-weight: 700; color: var(--navy); letter-spacing: 0.03em; }
+  .nav-brand { font-size: 1rem; font-weight: 700; color: var(--navy-mid); letter-spacing: 0.02em; }
   .nav-links { display: flex; gap: 28px; }
-  .nav-links a { font-size: 0.82rem; color: var(--grey-mid); transition: color 0.2s; }
+  .nav-links a { font-size: 0.82rem; color: var(--grey-mid); transition: color 0.2s; position: relative; }
   .nav-links a:hover { color: var(--navy-mid); }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+    background: var(--navy-mid); transition: width 0.25s ease;
+  }
+  .nav-links a:hover::after,
+  .nav-links a.active::after { width: 100%; }
+  .nav-links a.active { color: var(--navy-mid); font-weight: 600; }
   .nav-cta {
     border: 1.5px solid var(--navy-mid); color: var(--navy-mid);
     font-size: 0.82rem; font-weight: 600;
@@ -231,30 +235,30 @@ const CONFIG = {
 
   /* ── HERO ── */
   .hero {
-    padding: 80px 6% 60px;
+    padding: 88px 6% 84px;
     background: var(--white);
     border-bottom: 1px solid var(--grey-border);
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
   }
-  .hero-eyebrow {
-    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--blue-acc); font-weight: 600; margin-bottom: 14px;
+  .hero-label {
+    font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--blue-acc); font-weight: 600; margin-bottom: 18px;
   }
   .hero h1 {
-    font-size: clamp(2.6rem, 5vw, 4.2rem);
-    line-height: 1.15; color: var(--navy);
-    margin-bottom: 20px;
+    font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; color: var(--navy-mid);
+    line-height: 1.15; max-width: 820px; margin-bottom: 22px;
   }
-  .hero h1 em { font-style: normal; color: var(--navy-mid); }
-  .hero h1 i { font-style: italic; color: var(--navy); }
   .hero-sub {
-    font-size: 1rem; color: var(--grey-dark); max-width: 620px;
-    line-height: 1.7; margin-bottom: 32px;
+    font-size: 1.02rem; color: var(--grey-dark); max-width: 640px;
+    line-height: 1.75; margin-bottom: 34px;
   }
-  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
   .btn-primary {
     background: var(--navy-mid); color: var(--white);
     font-size: 0.88rem; font-weight: 600;
     padding: 12px 24px; border-radius: 5px;
+    border: 1.5px solid var(--navy-mid);
     transition: background 0.2s;
   }
   .btn-primary:hover { background: var(--navy); }
@@ -265,18 +269,6 @@ const CONFIG = {
   }
   .btn-outline:hover { border-color: var(--navy-mid); color: var(--navy-mid); }
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 12px;
-  }
-  .stat {
-    background: var(--grey-light); border-radius: 8px;
-    padding: 18px 16px; text-align: center;
-  }
-  .stat-num { font-size: 2rem; font-weight: 700; color: var(--navy); line-height: 1; }
-  .stat-lbl { font-size: 0.72rem; color: var(--grey-mid); margin-top: 6px; line-height: 1.4; white-space: pre-line; }
-
   /* ── SECTIONS ── */
   .section { padding: 64px 6%; }
   .section:nth-child(even) { background: var(--bg); }
@@ -284,61 +276,54 @@ const CONFIG = {
     font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--grey-mid); margin-bottom: 6px;
   }
-  .section h2 { font-size: 1.75rem; color: var(--navy); margin-bottom: 36px; }
-  .section h2 em { font-style: normal; color: var(--navy-mid); }
-
-  /* ── PHILOSOPHY ── */
-  .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .philosophy-text p { color: var(--grey-dark); font-size: 0.95rem; line-height: 1.75; margin-bottom: 16px; }
-  .philosophy-quote {
-    border-left: 3px solid var(--navy-mid);
-    padding: 14px 20px; margin: 24px 0;
-    background: var(--grey-light); border-radius: 0 6px 6px 0;
-    font-size: 0.9rem; color: var(--navy-mid); font-style: italic; line-height: 1.6;
+  .section h2 {
+    font-size: 1.75rem; color: var(--navy-mid);
+    position: relative; display: inline-block; padding-bottom: 10px; margin-bottom: 36px;
   }
-  .profile-table { width: 100%; border-collapse: collapse; }
-  .profile-table td { padding: 10px 0; border-bottom: 0.5px solid var(--grey-border); font-size: 0.83rem; vertical-align: top; }
-  .profile-table td:first-child { color: var(--grey-mid); font-weight: 600; width: 38%; padding-right: 12px; }
-  .profile-table td:last-child { color: var(--grey-dark); }
-  .profile-table tr:last-child td { border-bottom: none; }
+  .section h2::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 40px; height: 3px; border-radius: 2px;
+    background: var(--navy-mid);
+  }
 
-  /* ── EXPERIENCE ── */
-  .exp-list { display: flex; flex-direction: column; gap: 20px; }
-  .exp-card {
+  .card {
     background: var(--white); border-radius: 10px;
     border: 0.5px solid var(--grey-border);
-    padding: 24px 28px;
     transition: box-shadow 0.2s;
   }
-  .exp-card:hover { box-shadow: 0 4px 20px rgba(10,22,40,0.08); }
-  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
-  .exp-role { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
-  .exp-period { font-size: 0.78rem; color: var(--grey-mid); white-space: nowrap; margin-left: 12px; }
-  .exp-company { font-size: 0.85rem; color: var(--navy-mid); font-weight: 600; margin-bottom: 10px; }
-  .exp-summary { font-size: 0.88rem; color: var(--grey-dark); line-height: 1.65; margin-bottom: 12px; }
-  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 5px; }
-  .exp-bullets li {
-    font-size: 0.85rem; color: var(--grey-dark);
-    padding-left: 16px; position: relative; line-height: 1.55;
-  }
-  .exp-bullets li::before { content: '·'; position: absolute; left: 4px; color: var(--navy-mid); font-weight: 700; font-size: 1.1rem; top: -1px; }
+  .card:hover { box-shadow: 0 4px 20px rgba(10,22,40,0.08); }
 
-  /* ── PROJECTS ── */
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-  .project-card {
-    background: var(--white); border-radius: 10px;
-    border: 0.5px solid var(--grey-border);
-    padding: 24px; display: flex; flex-direction: column;
-    transition: box-shadow 0.2s;
+  /* ── HOW I WORK ── */
+  .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .principle { padding: 26px 26px 28px; }
+  .principle-num { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; color: var(--blue-acc); margin-bottom: 10px; }
+  .principle-title { font-size: 1.05rem; font-weight: 700; color: var(--navy-mid); margin-bottom: 8px; line-height: 1.35; }
+  .principle-text { font-size: 0.88rem; color: var(--grey-dark); line-height: 1.65; }
+
+  /* ── CASE STUDIES ── */
+  .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .case-card {
+    padding: 26px; display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
   }
-  .project-card:hover { box-shadow: 0 4px 20px rgba(10,22,40,0.08); }
-  .project-badge {
+  .case-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--navy-mid), var(--blue-acc));
+  }
+  .case-meta {
     font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--navy-mid); background: var(--grey-light);
     padding: 4px 10px; border-radius: 3px; display: inline-block; margin-bottom: 12px; width: fit-content;
   }
-  .project-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
-  .project-desc { font-size: 0.85rem; color: var(--grey-dark); line-height: 1.65; flex: 1; margin-bottom: 16px; }
+  .case-title { font-size: 1.08rem; font-weight: 700; color: var(--navy-mid); margin-bottom: 16px; line-height: 1.35; }
+  .case-steps { display: flex; flex-direction: column; gap: 12px; flex: 1; margin-bottom: 18px; }
+  .case-step-label {
+    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--blue-acc); margin-bottom: 2px;
+  }
+  .case-step-text { font-size: 0.87rem; color: var(--grey-dark); line-height: 1.6; }
+  .case-step.outcome { border-left: 3px solid var(--navy-mid); padding-left: 12px; }
+  .case-step.outcome .case-step-text { color: var(--navy-mid); font-weight: 500; }
   .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag {
     font-size: 0.72rem; padding: 3px 9px; border-radius: 3px; font-weight: 600;
@@ -346,28 +331,70 @@ const CONFIG = {
     border: 0.5px solid var(--grey-border);
   }
 
-  /* ── SKILLS ── */
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-  .skill-group {
-    background: var(--white); border-radius: 10px;
-    border: 0.5px solid var(--grey-border); padding: 20px;
+  /* ── EXPERIENCE (timeline) ── */
+  .exp-list { position: relative; display: flex; flex-direction: column; padding-left: 20px; }
+  .exp-list::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px;
+    background: var(--grey-border); border-radius: 2px;
   }
-  .skill-group-title {
-    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
-    color: var(--navy-mid); margin-bottom: 14px; padding-bottom: 8px;
-    border-bottom: 1.5px solid var(--grey-border);
+  .exp-card { position: relative; padding: 22px 28px 22px 36px; margin-bottom: 18px; }
+  .exp-card:last-child { margin-bottom: 0; }
+  .exp-card::before {
+    content: ''; position: absolute; left: -26px; top: 28px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--navy-mid); border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--navy-mid);
+    z-index: 1;
   }
-  .skill-item {
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .exp-role { font-size: 1.05rem; font-weight: 700; color: var(--navy-mid); }
+  .exp-company { font-size: 0.85rem; color: var(--navy-mid); font-weight: 600; }
+  .exp-loc { font-weight: 400; color: var(--grey-mid); }
+  .exp-period { font-size: 0.75rem; color: var(--grey-mid); white-space: nowrap; margin-left: 12px; background: var(--grey-light); padding: 2px 8px; border-radius: 20px; }
+  .exp-desc { font-size: 0.88rem; color: var(--grey-dark); line-height: 1.65; }
+
+  /* ── EDUCATION ── */
+  .edu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .edu-card { padding: 24px 28px; }
+  .edu-degree { font-size: 1.05rem; font-weight: 700; color: var(--navy-mid); margin-bottom: 4px; }
+  .edu-school { font-size: 0.88rem; color: var(--navy-mid); font-weight: 600; margin-bottom: 8px; }
+  .edu-period { font-size: 0.75rem; color: var(--grey-mid); background: var(--grey-light); padding: 2px 8px; border-radius: 20px; display: inline-block; margin-bottom: 12px; }
+  .edu-bullets { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .edu-bullets li {
     font-size: 0.85rem; color: var(--grey-dark);
-    padding: 5px 0; border-bottom: 0.5px solid var(--grey-border);
+    padding-left: 16px; position: relative; line-height: 1.55;
   }
-  .skill-item:last-child { border-bottom: none; }
+  .edu-bullets li::before { content: '·'; position: absolute; left: 4px; color: var(--navy-mid); font-weight: 700; font-size: 1.1rem; top: -1px; }
+
+  /* ── SKILLS ── */
+  .skills-stack { display: flex; flex-direction: column; }
+  .skill-row {
+    display: grid; grid-template-columns: 180px 1fr;
+    align-items: start; gap: 20px;
+    padding: 20px 0; border-bottom: 0.5px solid var(--grey-border);
+  }
+  .skill-row:last-child { border-bottom: none; }
+  .skill-row-label {
+    font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.09em; color: var(--navy-mid); padding-top: 4px;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill {
+    font-size: 0.82rem; font-weight: 500;
+    padding: 5px 13px; border-radius: 20px;
+    background: var(--grey-light); color: var(--navy);
+    border: 0.5px solid var(--grey-border);
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .skill-row:nth-child(1) .skill-pill { background:#EEF4FF; border-color:#C7D9F5; color:#1E3A6E; }
+  .skill-row:nth-child(2) .skill-pill { background:#EAF0FF; border-color:#B8CCEF; color:#1a3561; }
+  .skill-row:nth-child(3) .skill-pill { background:#F0F4F8; border-color:#D1DCE8; color:#2d4a6b; }
+  .skill-row:nth-child(4) .skill-pill { background:#F5F6FA; border-color:#D8DCE8; color:#3a4a5c; }
+  .skill-pill:hover { background: var(--navy-mid) !important; color: #fff !important; border-color: var(--navy-mid) !important; }
 
   /* ── CONTACT ── */
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-  .contact-intro h3 { font-size: 1.3rem; color: var(--navy); margin-bottom: 12px; }
-  .contact-intro h3 em { font-style: normal; color: var(--navy-mid); }
-  .contact-intro p { font-size: 0.92rem; color: var(--grey-dark); line-height: 1.7; margin-bottom: 20px; }
+  .contact-intro p { font-size: 0.95rem; color: var(--grey-dark); line-height: 1.7; margin-bottom: 22px; max-width: 460px; }
   .contact-cta {
     display: inline-block;
     background: var(--navy-mid); color: var(--white);
@@ -376,110 +403,150 @@ const CONFIG = {
     transition: background 0.2s;
   }
   .contact-cta:hover { background: var(--navy); }
-  .contact-details { display: flex; flex-direction: column; gap: 0; }
+  .contact-details { display: flex; flex-direction: column; }
   .contact-row {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
     padding: 13px 0; border-bottom: 0.5px solid var(--grey-border);
     font-size: 0.88rem;
   }
   .contact-row:first-child { border-top: 0.5px solid var(--grey-border); }
   .contact-row-label { color: var(--grey-mid); font-weight: 600; }
-  .contact-row-val { color: var(--navy-mid); font-weight: 500; }
-  .contact-row-val a { color: var(--navy-mid); }
+  .contact-row-val a { color: var(--navy-mid); font-weight: 500; }
   .contact-row-val a:hover { text-decoration: underline; }
 
   /* ── FOOTER ── */
   footer {
-    background: var(--grey-light); border-top: 1.5px solid var(--grey-border);
-    padding: 28px 6%; text-align: center;
+    background: #0F2A5E;
+    padding: 48px 6% 36px;
+    text-align: center;
   }
-  footer p { font-size: 0.8rem; color: var(--grey-mid); }
-  .footer-links { display: flex; justify-content: center; gap: 24px; margin-top: 10px; }
-  .footer-links a { font-size: 0.8rem; color: var(--navy-mid); font-weight: 600; }
-  .footer-links a:hover { text-decoration: underline; }
+  .footer-name { font-size: 1.6rem; font-weight: 700; color: #FFFFFF; margin-bottom: 6px; letter-spacing: 0.02em; }
+  .footer-role { font-size: 0.85rem; color: #94A9C9; margin-bottom: 20px; }
+  .footer-divider { width: 40px; height: 2px; background: #94A9C9; border-radius: 2px; margin: 0 auto 20px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; }
+  .footer-links a { font-size: 0.8rem; font-weight: 600; color: #94A9C9; transition: color 0.2s; }
+  .footer-links a:hover { color: #FFFFFF; }
+  footer p { color: #94A9C9; font-size: 0.78rem; margin-top: 24px; }
+  .dark footer { background: #060E1E; border-top: 1px solid #1E3A6E; }
+
+  /* ── BACK TO TOP ── */
+  #back-top {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--navy-mid); color: #fff;
+    border: none; cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    box-shadow: 0 4px 14px rgba(30,58,110,0.25);
+  }
+  #back-top.show { opacity: 1; pointer-events: all; }
+  #back-top:hover { background: var(--navy); transform: translateY(-3px); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-label { animation: fadeUp 0.7s ease both; }
+  .hero h1    { animation: fadeUp 0.7s 0.15s ease both; }
+  .hero-sub   { animation: fadeUp 0.7s 0.3s ease both; }
+  .hero-btns  { animation: fadeUp 0.7s 0.45s ease both; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-label, .hero h1, .hero-sub, .hero-btns { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
 
   /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
+  @media (max-width: 900px) {
     .nav-links { display: none; }
+    .nav-cta { display: none; }
     .nav-menu-btn { display: block; }
-    .philosophy-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
-    .exp-header { flex-direction: column; gap: 4px; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute;
+      top: 60px; left: 0; right: 0; background: var(--white);
+      border-bottom: 1.5px solid var(--grey-border); padding: 16px 6%; gap: 14px; z-index: 99;
+    }
+  }
+  @media (max-width: 768px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .exp-header { flex-direction: column; gap: 6px; }
     .exp-period { margin-left: 0; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .skill-row { grid-template-columns: 1fr; gap: 10px; }
   }
 </style>
 </head>
 <body>
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 
 <!-- NAV -->
 <nav id="nav">
-  <span class="nav-brand" id="nav-brand"></span>
-  <div class="nav-links">
-    <a href="#about">About</a>
+  <a class="nav-brand" id="nav-brand" href="#top"></a>
+  <div class="nav-links" id="nav-links">
+    <a href="#how">How I work</a>
+    <a href="#work">Case studies</a>
     <a href="#experience">Experience</a>
-    <a href="#work">Work</a>
+    <a href="#education">Education</a>
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </div>
-  <a id="nav-cta" class="nav-cta" href="#contact">Hire Me</a>
-  <button class="nav-menu-btn" onclick="toggleMenu()">☰</button>
+  <a id="nav-cta" class="nav-cta" href="#contact">Email me</a>
+  <button class="nav-menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
 </nav>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-eyebrow" id="hero-eyebrow"></div>
-  <h1 id="hero-title"></h1>
+<section class="hero" id="top">
+  <div class="hero-label" id="hero-label"></div>
+  <h1 id="hero-headline"></h1>
   <p class="hero-sub" id="hero-sub"></p>
-  <div class="hero-btns">
-    <a href="#work" class="btn-primary">View My Work</a>
-    <a href="#contact" class="btn-outline">Let's Talk</a>
-    <a href="https://linkedin.com/in/manasapte" target="_blank" class="btn-outline">LinkedIn ↗</a>
-  </div>
-  <div class="stats-grid" id="stats-grid"></div>
+  <div class="hero-btns" id="hero-btns"></div>
 </section>
 
-<!-- ABOUT -->
-<section class="section" id="about">
+<!-- HOW I WORK -->
+<section class="section" id="how">
   <div class="section-label">§ 01</div>
-  <h2>Approach & <em>Philosophy</em></h2>
-  <div class="philosophy-grid">
-    <div class="philosophy-text" id="philosophy-text"></div>
-    <div>
-      <table class="profile-table" id="profile-table"></table>
-    </div>
-  </div>
+  <h2>How I work</h2>
+  <div class="principles-grid" id="principles-grid"></div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" id="work">
+  <div class="section-label">§ 02</div>
+  <h2>Case studies</h2>
+  <div class="cases-grid" id="cases-grid"></div>
 </section>
 
 <!-- EXPERIENCE -->
 <section class="section" id="experience">
-  <div class="section-label">§ 02</div>
-  <h2>Professional <em>Record</em></h2>
+  <div class="section-label">§ 03</div>
+  <h2>Experience</h2>
   <div class="exp-list" id="exp-list"></div>
 </section>
 
-<!-- WORK -->
-<section class="section" id="work">
-  <div class="section-label">§ 03</div>
-  <h2>Selected <em>Work</em></h2>
-  <div class="projects-grid" id="projects-grid"></div>
+<!-- EDUCATION -->
+<section class="section" id="education">
+  <div class="section-label">§ 04</div>
+  <h2>Education</h2>
+  <div class="edu-list" id="edu-list"></div>
 </section>
 
 <!-- SKILLS -->
 <section class="section" id="skills">
-  <div class="section-label">§ 04</div>
-  <h2>Capabilities & <em>Stack</em></h2>
-  <div class="skills-grid" id="skills-grid"></div>
+  <div class="section-label">§ 05</div>
+  <h2>Skills</h2>
+  <div class="skills-stack" id="skills-stack"></div>
 </section>
 
 <!-- CONTACT -->
 <section class="section" id="contact">
-  <div class="section-label">§ 05</div>
-  <h2>Get In <em>Touch</em></h2>
+  <div class="section-label">§ 06</div>
+  <h2 id="contact-heading"></h2>
   <div class="contact-grid">
     <div class="contact-intro">
-      <h3>Let's work on something that <em>matters.</em></h3>
-      <p id="contact-note"></p>
+      <p id="contact-body"></p>
       <a id="contact-cta" class="contact-cta" href="#">Send a note →</a>
     </div>
     <div class="contact-details" id="contact-details"></div>
@@ -488,130 +555,153 @@ const CONFIG = {
 
 <!-- FOOTER -->
 <footer>
-  <p id="footer-copy"></p>
+  <div class="footer-name" id="footer-name"></div>
+  <div class="footer-role" id="footer-role"></div>
+  <div class="footer-divider"></div>
   <div class="footer-links" id="footer-links"></div>
+  <p id="footer-copy"></p>
 </footer>
 
 <script>
 /* ── Render everything from CONFIG ── */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = id => document.getElementById(id);
 
-/* Apply theme */
+/* Theme */
 const root = document.documentElement;
 if (CONFIG.theme === "dark") {
   root.style.setProperty("--white",       "#0A1628");
-  root.style.setProperty("--bg",          "#0F1F3A");
-  root.style.setProperty("--navy",        "#E8EDF5");
+  root.style.setProperty("--bg",          "#0D1F3C");
+  root.style.setProperty("--navy",        "#FFFFFF");
   root.style.setProperty("--navy-mid",    "#94B8E0");
   root.style.setProperty("--blue-acc",    "#7FB3E8");
-  root.style.setProperty("--grey-dark",   "#C5D1E0");
+  root.style.setProperty("--grey-dark",   "#CBD5E0");
   root.style.setProperty("--grey-mid",    "#7A91AA");
   root.style.setProperty("--grey-light",  "#162340");
   root.style.setProperty("--grey-border", "#1E3A6E");
+  root.classList.add("dark");
 }
-/* light theme = CSS defaults, nothing to override */
-
-document.title = CONFIG.name + " — Portfolio";
-document.getElementById("page-title").textContent = CONFIG.name + " — Portfolio";
 document.body.style.setProperty("--site-font", `'${CONFIG.font}'`);
 
-document.getElementById("nav-brand").textContent = CONFIG.name;
-document.getElementById("nav-cta").href = "mailto:" + CONFIG.email;
+const mailto = "mailto:" + CONFIG.email;
+const bare = url => url.replace(/^https?:\/\//, "");
 
-document.getElementById("hero-eyebrow").textContent = CONFIG.eyebrow;
-document.getElementById("hero-title").innerHTML = CONFIG.heroTitle;
-document.getElementById("hero-sub").textContent = CONFIG.heroSub;
+/* Nav */
+$("nav-brand").textContent = CONFIG.name;
+$("nav-cta").href = mailto;
 
-/* Stats */
-const statsEl = document.getElementById("stats-grid");
-CONFIG.stats.forEach(s => {
-  statsEl.innerHTML += `<div class="stat"><div class="stat-num">${s.num}</div><div class="stat-lbl">${s.label}</div></div>`;
-});
+/* Hero */
+$("hero-label").textContent = CONFIG.hero.label;
+$("hero-headline").textContent = CONFIG.hero.headline;
+$("hero-sub").textContent = CONFIG.hero.subhead;
+$("hero-btns").innerHTML = CONFIG.hero.buttons
+  .map(b => `<a href="${esc(b.href)}" class="btn-${b.style === "primary" ? "primary" : "outline"}">${esc(b.text)}</a>`)
+  .join("");
 
-/* Philosophy */
-const philEl = document.getElementById("philosophy-text");
-CONFIG.philosophyParagraphs.forEach(p => {
-  philEl.innerHTML += `<p>${p}</p>`;
-});
-philEl.innerHTML += `<div class="philosophy-quote">"${CONFIG.philosophyQuote}"</div>`;
+/* How I work */
+$("principles-grid").innerHTML = CONFIG.principles.map((p, i) => `
+  <div class="card principle reveal">
+    <div class="principle-num">${String(i + 1).padStart(2, "0")}</div>
+    <div class="principle-title">${esc(p.title)}</div>
+    <p class="principle-text">${esc(p.text)}</p>
+  </div>`).join("");
 
-const profEl = document.getElementById("profile-table");
-CONFIG.philosophyProfile.forEach(row => {
-  profEl.innerHTML += `<tr><td>${row.label}</td><td>${row.value}</td></tr>`;
-});
+/* Case studies */
+$("cases-grid").innerHTML = CONFIG.caseStudies.map(c => {
+  const steps = c.steps.map(s => `
+    <div class="case-step${s.label.toLowerCase() === "outcome" ? " outcome" : ""}">
+      <div class="case-step-label">${esc(s.label)}</div>
+      <p class="case-step-text">${esc(s.text)}</p>
+    </div>`).join("");
+  const tags = c.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("");
+  return `
+    <article class="card case-card reveal">
+      <span class="case-meta">${esc(c.meta)}</span>
+      <h3 class="case-title">${esc(c.title)}</h3>
+      <div class="case-steps">${steps}</div>
+      <div class="tag-row">${tags}</div>
+    </article>`;
+}).join("");
 
 /* Experience */
-const expEl = document.getElementById("exp-list");
-CONFIG.experience.forEach(e => {
-  const bullets = e.bullets.map(b => `<li>${b}</li>`).join("");
-  expEl.innerHTML += `
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-role">${e.role}</div>
-          <div class="exp-company">${e.company} <span style="font-weight:400;color:var(--grey-mid)">· ${e.type}</span></div>
-        </div>
-        <div class="exp-period">${e.period}</div>
+$("exp-list").innerHTML = CONFIG.experience.map(e => `
+  <div class="card exp-card reveal">
+    <div class="exp-header">
+      <div>
+        <div class="exp-role">${esc(e.role)}</div>
+        <div class="exp-company">${esc(e.company)}${e.location ? ` <span class="exp-loc">· ${esc(e.location)}</span>` : ""}</div>
       </div>
-      <p class="exp-summary">${e.summary}</p>
-      <ul class="exp-bullets">${bullets}</ul>
-    </div>`;
-});
+      <div class="exp-period">${esc(e.period)}</div>
+    </div>
+    <p class="exp-desc">${esc(e.desc)}</p>
+  </div>`).join("");
 
-/* Projects */
-const projEl = document.getElementById("projects-grid");
-CONFIG.projects.forEach(p => {
-  const tags = p.tags.map(t => `<span class="tag">${t}</span>`).join("");
-  projEl.innerHTML += `
-    <div class="project-card">
-      <span class="project-badge">${p.badge}</span>
-      <div class="project-title">${p.title}</div>
-      <p class="project-desc">${p.desc}</p>
-      <div class="tag-row">${tags}</div>
-    </div>`;
-});
+/* Education */
+$("edu-list").innerHTML = CONFIG.education.map(e => `
+  <div class="card edu-card reveal">
+    <div class="edu-degree">${esc(e.degree)}</div>
+    <div class="edu-school">${esc(e.school)}</div>
+    <span class="edu-period">${esc(e.period)}</span>
+    <ul class="edu-bullets">${e.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+  </div>`).join("");
 
 /* Skills */
-const skillsEl = document.getElementById("skills-grid");
-CONFIG.skillGroups.forEach(g => {
-  const items = g.items.map(i => `<div class="skill-item">${i}</div>`).join("");
-  skillsEl.innerHTML += `
-    <div class="skill-group">
-      <div class="skill-group-title">${g.title}</div>
-      ${items}
-    </div>`;
-});
+$("skills-stack").innerHTML = CONFIG.skillGroups.map(g => `
+  <div class="skill-row reveal">
+    <div class="skill-row-label">${esc(g.title)}</div>
+    <div class="skill-pills">${g.items.map(i => `<span class="skill-pill">${esc(i)}</span>`).join("")}</div>
+  </div>`).join("");
 
 /* Contact */
-document.getElementById("contact-note").textContent = CONFIG.hiringNote + ". If you're working on a real problem and need someone who thinks before they code — let's talk.";
-document.getElementById("contact-cta").href = "mailto:" + CONFIG.email;
-const contactEl = document.getElementById("contact-details");
-contactEl.innerHTML = `
-  <div class="contact-row"><span class="contact-row-label">Email</span><span class="contact-row-val"><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></span></div>
-  <div class="contact-row"><span class="contact-row-label">LinkedIn</span><span class="contact-row-val"><a href="${CONFIG.linkedin}" target="_blank">${CONFIG.linkedin.replace("https://","")}</a></span></div>
-  <div class="contact-row"><span class="contact-row-label">GitHub</span><span class="contact-row-val"><a href="${CONFIG.github}" target="_blank">${CONFIG.github.replace("https://","")}</a></span></div>
-  <div class="contact-row"><span class="contact-row-label">Location</span><span class="contact-row-val">${CONFIG.location}</span></div>
-  <div class="contact-row"><span class="contact-row-label">Resume</span><span class="contact-row-val"><a href="${CONFIG.resumeLink}">Download PDF ↓</a></span></div>`;
+$("contact-heading").textContent = CONFIG.contact.heading;
+$("contact-body").textContent = CONFIG.contact.body;
+$("contact-cta").href = mailto;
+$("contact-details").innerHTML = `
+  <div class="contact-row"><span class="contact-row-label">Email</span><span class="contact-row-val"><a href="${esc(mailto)}">${esc(CONFIG.email)}</a></span></div>
+  <div class="contact-row"><span class="contact-row-label">LinkedIn</span><span class="contact-row-val"><a href="${esc(CONFIG.linkedin)}" target="_blank" rel="noopener">${esc(bare(CONFIG.linkedin))}</a></span></div>
+  <div class="contact-row"><span class="contact-row-label">GitHub</span><span class="contact-row-val"><a href="${esc(CONFIG.github)}" target="_blank" rel="noopener">${esc(bare(CONFIG.github))}</a></span></div>`;
 
 /* Footer */
-document.getElementById("footer-copy").textContent = `© 2026 ${CONFIG.name} · Problems first. Technology second. · Hosted on GitHub Pages`;
-document.getElementById("footer-links").innerHTML = `
-  <a href="mailto:${CONFIG.email}">Email</a>
-  <a href="${CONFIG.linkedin}" target="_blank">LinkedIn</a>
-  <a href="${CONFIG.github}" target="_blank">GitHub</a>`;
+$("footer-name").textContent = CONFIG.name;
+$("footer-role").textContent = CONFIG.hero.label;
+$("footer-copy").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}`;
+$("footer-links").innerHTML = `
+  <a href="${esc(mailto)}">Email</a>
+  <a href="${esc(CONFIG.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="${esc(CONFIG.github)}" target="_blank" rel="noopener">GitHub</a>`;
 
-/* Mobile menu toggle */
-function toggleMenu() {
-  const links = document.querySelector(".nav-links");
-  if (links.style.display === "flex") {
-    links.style.display = "none";
-  } else {
-    Object.assign(links.style, {
-      display: "flex", flexDirection: "column", position: "absolute",
-      top: "60px", left: "0", right: "0", background: "var(--white)",
-      borderBottom: "1.5px solid var(--grey-border)", padding: "16px 6%", gap: "14px", zIndex: "99"
-    });
-  }
-}
+/* Mobile menu */
+const navLinksEl = $("nav-links");
+function toggleMenu() { navLinksEl.classList.toggle("open"); }
+navLinksEl.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinksEl.classList.remove("open")));
+
+/* Scroll reveal */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add("visible"), i * 80);
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+
+/* Active nav link on scroll */
+const navLinks = document.querySelectorAll(".nav-links a");
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove("active"));
+      const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (active) active.classList.add("active");
+    }
+  });
+}, { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section[id]").forEach(s => navObs.observe(s));
+
+/* Back to top */
+const backBtn = $("back-top");
+window.addEventListener("scroll", () => backBtn.classList.toggle("show", window.scrollY > 400));
 </script>
 </body>
 </html>

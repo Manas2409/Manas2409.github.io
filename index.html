@@ -8,6 +8,7 @@
 <meta property="og:title" content="Manas Apte — Customer-facing AI Engineer" />
 <meta property="og:description" content="I turn vague customer problems into working AI." />
 <meta property="og:type" content="website" />
+<meta property="og:image" content="https://manas2409.github.io/assets/manas.jpg" />
 
 <!-- ============================================================
      EASY EDIT ZONE — Change anything between the quotes below.
@@ -29,6 +30,7 @@ const CONFIG = {
 
   /* ---------- PERSONAL INFO ---------- */
   name:     "Manas Apte",
+  photo:    "assets/manas.jpg",   /* shown beside your name; "" to hide */
   email:    "manas.apte24@gmail.com",
   linkedin: "https://linkedin.com/in/manas-apte",
   github:   "https://github.com/manas2409",
@@ -66,25 +68,24 @@ const CONFIG = {
      "Outcome" are highlighted. */
   caseStudies: [
     {
-      title: "Camera-based meter reading that won the team's first customer",
-      meta:  "Actin Technologies · Manufacturing · 2023–2025",
+      title: "Brainwave: plain-English questions across a client's ERP, CRM and HRMS",
+      meta:  "Actin Technologies · Enterprise analytics · 2023–2025",
       steps: [
-        { label: "Ask",     text: "A manufacturing client wanted their handwritten meter-reading notebooks digitized." },
-        { label: "Reframe", text: "Digitizing notebooks would preserve a manual, error-prone process. I proposed reading the meters directly with cameras instead." },
-        { label: "Built",   text: "A fine-tuned computer-vision pipeline (PaddleOCR, DBNet, ABINet) that reads analog gauges, 7-segment LED displays and engraved text, deployed on the client's factory floor." },
-        { label: "Outcome", text: "97% OCR accuracy in production and 80% less manual data entry. It became the first customer for our new 3-person team." },
+        { label: "Problem", text: "Client leadership's data sat in siloed ERP, CRM and HRMS systems, and most answers came from manual reports." },
+        { label: "Built",   text: "A multi-agent LLM platform (LangChain, star-topology orchestration) with agent hand-offs and tool selection over the client's SAP ERP, CRM and HRMS data. I scoped requirements with client leadership and defined the business metrics." },
+        { label: "Outcome", text: "Operationalized 25+ business metrics and automated 60% of manual reporting." },
       ],
-      tags: ["Computer vision", "OCR", "PaddleOCR", "PyTorch", "Customer discovery"],
+      tags: ["Multi-agent", "LangChain", "Tool calling", "SAP ERP", "Python"],
     },
     {
-      title: "Live call context for an agentic troubleshooting copilot",
+      title: "Agentic troubleshooting copilot for enterprise support engineers",
       meta:  "ArtaSupport.ai · Enterprise cloud security · Summer 2026",
       steps: [
-        { label: "Problem", text: "Support engineers on customer calls needed the copilot to know what was being said in real time." },
-        { label: "Built",   text: "A Zoom live-call integration (Zoom RTMS) that relays speaker-labeled transcripts to engineers in 3–5 ms over signed WebSockets, plus a low-cost Claude Haiku step that keeps a JSON fact sheet per call in Redis." },
-        { label: "Outcome", text: "Shipped to production for an enterprise cloud-security client. The copilot turns 1,000+ support runbooks into guided diagnostic flows and cut average time-to-resolution from ~20 to ~5 minutes." },
+        { label: "Problem", text: "Support engineers at an enterprise cloud-security client looked up fixes by hand across 1,000+ runbooks during customer calls." },
+        { label: "Built",   text: "On a small team, built and maintained a copilot (React, FastAPI) that turns those runbooks into interactive diagnostic decision graphs and walks engineers step by step to a fix. I also added live call context, so the copilot knows what's being said on the customer's Zoom call." },
+        { label: "Outcome", text: "In production with the client; average time-to-resolution fell from ~20 to ~5 minutes." },
       ],
-      tags: ["Agents", "Zoom RTMS", "WebSockets", "Redis", "Claude", "Production"],
+      tags: ["Agents", "React", "FastAPI", "Redis", "AWS", "Production"],
     },
     {
       title: "From screen recording to approved, runnable agent",
@@ -119,7 +120,7 @@ const CONFIG = {
       location: "College Park, MD",
       roles: [
         { title: "Teaching Assistant", period: "Fall 2026",
-          desc: "Weekly office hours explaining statistics and machine learning to business students; grading assignments and coursework." },
+          desc: "Office hours and grading for statistics and machine learning." },
       ],
     },
     {
@@ -128,9 +129,8 @@ const CONFIG = {
       roles: [
         { title: "AI Engineering Intern", period: "Jun–Aug 2026",
           bullets: [
-            "Built and maintained an agentic troubleshooting copilot (React, FastAPI) for an enterprise cloud-security client, turning 1,000+ support runbooks into interactive diagnostic decision graphs; average time-to-resolution fell from ~20 to ~5 minutes.",
-            "Built the Zoom live-call integration: speaker-labeled transcripts reach engineers in 3–5 ms over signed WebSockets, and a low-cost Claude Haiku step keeps a JSON fact sheet per call in Redis.",
-            "Debugged the live backend in the client's AWS environment (asyncio concurrency, Redis-shared state across workers) and shipped a feedback service, Cognito user-admin flows and in-app docs; wrote four user manuals and a Zoom setup SOP.",
+            "Built and maintained an agentic troubleshooting copilot for an enterprise cloud-security client's support team; time-to-resolution fell from ~20 to ~5 minutes.",
+            "Added live call context and shipped fixes and features to the client's production environment.",
           ] },
       ],
     },
@@ -143,15 +143,13 @@ const CONFIG = {
       roles: [
         { title: "AI Solutions Engineer", period: "Aug 2023–Jul 2025",
           bullets: [
-            "Worked on site with manufacturing, insurance and enterprise clients across the full lifecycle: problem framing, estimates and SOWs, proofs of concept, demos, production deployment on client infrastructure, and handoff docs.",
-            "Built a multi-agent LLM platform (LangChain) over client SAP ERP, CRM and HRMS data; operationalized 25+ business metrics and automated 60% of manual reporting.",
-            "Built Neo4j knowledge graphs from machine manuals, error logs and service history, wired into RAG; cut MTTR by 60% and response latency by 30%.",
-            "Fine-tuned and deployed vision and document-AI models: 97% OCR accuracy on factory floors (80% less manual data entry) and 93% field-level extraction across 15+ entity types on medical claims.",
-            "Built telemetry anomaly detection for 50+ forklifts across 4 production lines: 92% detection accuracy and 7 fewer hours of downtime a day.",
-            "Rising Star Award and Certificate of Appreciation (2024); mentored four interns (2025).",
+            "Worked on site with manufacturing, insurance and enterprise clients, from first conversation to production and handoff.",
+            "Built Brainwave, a multi-agent platform over client ERP, CRM and HRMS data that automated 60% of manual reporting.",
+            "Won the team's first customer by proposing camera-based meter reading instead of digitizing paper notebooks.",
+            "Rising Star Award; mentored four interns.",
           ] },
         { title: "Project Intern", period: "Aug 2022–May 2023",
-          desc: "Built Python/.NET data-processing services (Pandas ETL inside C# ASP.NET apps), cutting data-retrieval latency by 40%." },
+          desc: "Python/.NET data services; cut data-retrieval latency by 40%." },
       ],
     },
   ],
@@ -262,9 +260,19 @@ const CONFIG = {
     text-align: center;
     display: flex; flex-direction: column; align-items: center;
   }
+  .hero-id { display: flex; align-items: center; justify-content: center; gap: 28px; margin-bottom: 14px; }
+  .hero-photo {
+    width: 132px; height: 132px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--grey-border), 0 8px 24px rgba(15,42,94,0.12);
+  }
   .hero h1 {
     font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 700; color: var(--navy-mid);
-    line-height: 1.1; letter-spacing: 0.01em; margin-bottom: 12px;
+    line-height: 1.1; letter-spacing: 0.01em;
+  }
+  @media (max-width: 600px) {
+    .hero-id { flex-direction: column; gap: 16px; }
+    .hero-photo { width: 112px; height: 112px; }
   }
   .hero-role {
     font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase;
@@ -498,7 +506,7 @@ const CONFIG = {
 
   /* ── ANIMATIONS ── */
   @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
-  .hero h1      { animation: fadeUp 0.7s ease both; }
+  .hero-id      { animation: fadeUp 0.7s ease both; }
   .hero-role    { animation: fadeUp 0.7s 0.12s ease both; }
   .hero-tagline { animation: fadeUp 0.7s 0.24s ease both; }
   .hero-sub     { animation: fadeUp 0.7s 0.36s ease both; }
@@ -509,7 +517,7 @@ const CONFIG = {
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .hero h1, .hero-role, .hero-tagline, .hero-sub, .hero-btns { animation: none; }
+    .hero-id, .hero-role, .hero-tagline, .hero-sub, .hero-btns { animation: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
   }
 
@@ -553,7 +561,10 @@ const CONFIG = {
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <h1 id="hero-name"></h1>
+  <div class="hero-id">
+    <img class="hero-photo" id="hero-photo" alt="" width="132" height="132" />
+    <h1 id="hero-name"></h1>
+  </div>
   <div class="hero-role" id="hero-role"></div>
   <p class="hero-tagline" id="hero-tagline"></p>
   <p class="hero-sub" id="hero-sub"></p>
@@ -649,6 +660,12 @@ $("nav-cta").href = mailto;
 
 /* Hero */
 $("hero-name").textContent = CONFIG.name;
+if (CONFIG.photo) {
+  $("hero-photo").src = CONFIG.photo;
+  $("hero-photo").alt = CONFIG.name;
+} else {
+  $("hero-photo").remove();
+}
 $("hero-role").textContent = CONFIG.hero.role;
 $("hero-tagline").textContent = CONFIG.hero.tagline;
 $("hero-sub").textContent = CONFIG.hero.subhead;

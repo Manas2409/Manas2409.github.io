@@ -71,37 +71,39 @@ const CONFIG = {
       steps: [
         { label: "Ask",     text: "A manufacturing client wanted their handwritten meter-reading notebooks digitized." },
         { label: "Reframe", text: "Digitizing notebooks would preserve a manual, error-prone process. I proposed reading the meters directly with cameras instead." },
-        { label: "Built",   text: "A computer-vision pipeline that reads analog gauges, 7-segment LED displays and engraved text." },
-        { label: "Outcome", text: "Became the first customer for our new 3-person team." },
+        { label: "Built",   text: "A fine-tuned computer-vision pipeline (PaddleOCR, DBNet, ABINet) that reads analog gauges, 7-segment LED displays and engraved text, deployed on the client's factory floor." },
+        { label: "Outcome", text: "97% OCR accuracy in production and 80% less manual data entry. It became the first customer for our new 3-person team." },
       ],
-      tags: ["Computer vision", "OCR", "PyTorch", "Customer discovery"],
+      tags: ["Computer vision", "OCR", "PaddleOCR", "PyTorch", "Customer discovery"],
     },
     {
       title: "Live call context for an agentic troubleshooting copilot",
       meta:  "ArtaSupport.ai · Enterprise cloud security · Summer 2026",
       steps: [
         { label: "Problem", text: "Support engineers on customer calls needed the copilot to know what was being said in real time." },
-        { label: "Built",   text: "Extended the existing copilot with a live Zoom transcription integration and a per-call LLM context layer in Redis." },
-        { label: "Outcome", text: "Shipped to production for an enterprise cloud-security client." },
+        { label: "Built",   text: "A Zoom live-call integration (Zoom RTMS) that relays speaker-labeled transcripts to engineers in 3–5 ms over signed WebSockets, plus a low-cost Claude Haiku step that keeps a JSON fact sheet per call in Redis." },
+        { label: "Outcome", text: "Shipped to production for an enterprise cloud-security client. The copilot turns 1,000+ support runbooks into guided diagnostic flows and cut average time-to-resolution from ~20 to ~5 minutes." },
       ],
-      tags: ["Agents", "Redis", "Zoom API", "Production"],
+      tags: ["Agents", "Zoom RTMS", "WebSockets", "Redis", "Claude", "Production"],
     },
     {
       title: "From screen recording to approved, runnable agent",
       meta:  "Krama AI · UMD capstone · Aug 2026–present",
       steps: [
         { label: "Problem", text: "Non-technical teams know their workflows but can't describe them well enough to automate." },
-        { label: "Built",   text: "I own the agent-generation layer. It compiles approved automation proposals into runnable agents with scoped tool access, plus a connector framework (OAuth2, remote MCP servers, encrypted credentials, audit logging)." },
+        { label: "Built",   text: "A vision pipeline (OpenAI Responses API) that turns screen recordings of real work into validated automation proposals with evidence citations and uncertainty flags. I own the agent-generation layer, which compiles approved proposals into agents that call business systems through remote MCP servers and OAuth2 connectors, with read-only tool allowlists, step-level tracing and audit logging." },
+        { label: "Guardrails", text: "Agents treat inputs and tool output as evidence, never instructions, cite a source for every claim, and compute numbers with code instead of generating them. Output checks verify every cited quote against its source." },
         { label: "Outcome", text: "A human-in-the-loop flow running against Canvas LMS. AI drafts, a reviewer approves, and only approved work is written back and verified." },
       ],
-      tags: ["Agents", "MCP", "OAuth2", "Vision LLMs", "Human-in-the-loop"],
+      tags: ["Agents", "MCP", "OAuth2", "Vision LLMs", "Guardrails", "Human-in-the-loop"],
     },
     {
       title: "SalesSignal: multi-agent B2B sales intelligence",
       meta:  "Side project · Apr–May 2026",
       steps: [
         { label: "Problem", text: "Sales teams spend hours researching accounts before outreach." },
-        { label: "Built",   text: "An adaptive multi-agent pipeline that gathers and synthesizes account intelligence for B2B sales." },
+        { label: "Built",   text: "An adaptive multi-agent system (LangGraph + Claude) that picks an agent topology per lead through graph-based routing across research, scoring and outreach agents." },
+        { label: "Outcome", text: "A full outreach package (lead score, personalized email, 5-step cadence) in seconds, saving 10–15 minutes of manual research per lead." },
       ],
       tags: ["LangGraph", "LangChain", "Claude", "Multi-agent"],
       link: { text: "View code on GitHub ↗", href: "https://github.com/manas2409/sales-signal" },
@@ -114,30 +116,42 @@ const CONFIG = {
   experience: [
     {
       company:  "UMD Smith School of Business",
-      location: "",
+      location: "College Park, MD",
       roles: [
         { title: "Teaching Assistant", period: "Fall 2026",
-          desc: "Statistics and machine learning office hours and grading." },
+          desc: "Weekly office hours explaining statistics and machine learning to business students; grading assignments and coursework." },
       ],
     },
     {
       company:  "ArtaSupport.ai",
-      location: "Remote (San Jose)",
+      location: "Remote (San Jose, CA)",
       roles: [
         { title: "AI Engineering Intern", period: "Jun–Aug 2026",
-          desc: "Extended an agentic troubleshooting copilot for an enterprise cloud-security client; built live call transcription and per-call context, and shipped both to production." },
+          bullets: [
+            "Built and maintained an agentic troubleshooting copilot (React, FastAPI) for an enterprise cloud-security client, turning 1,000+ support runbooks into interactive diagnostic decision graphs; average time-to-resolution fell from ~20 to ~5 minutes.",
+            "Built the Zoom live-call integration: speaker-labeled transcripts reach engineers in 3–5 ms over signed WebSockets, and a low-cost Claude Haiku step keeps a JSON fact sheet per call in Redis.",
+            "Debugged the live backend in the client's AWS environment (asyncio concurrency, Redis-shared state across workers) and shipped a feedback service, Cognito user-admin flows and in-app docs; wrote four user manuals and a Zoom setup SOP.",
+          ] },
       ],
     },
     {
       company:  "Actin Technologies",
       formerly: "Kloudq Technologies",
-      location: "Pune",
+      location: "Pune, India",
       period:   "Aug 2022–Jul 2025",
+      duration: "3 yrs",
       roles: [
         { title: "AI Solutions Engineer", period: "Aug 2023–Jul 2025",
-          desc: "Multi-agent enterprise intelligence platform across ERP, CRM and HRMS; fine-tuned document-AI models for OCR and insurance claims; telemetry anomaly detection. Rising Star Award; mentored 4 interns." },
+          bullets: [
+            "Worked on site with manufacturing, insurance and enterprise clients across the full lifecycle: problem framing, estimates and SOWs, proofs of concept, demos, production deployment on client infrastructure, and handoff docs.",
+            "Built a multi-agent LLM platform (LangChain) over client SAP ERP, CRM and HRMS data; operationalized 25+ business metrics and automated 60% of manual reporting.",
+            "Built Neo4j knowledge graphs from machine manuals, error logs and service history, wired into RAG; cut MTTR by 60% and response latency by 30%.",
+            "Fine-tuned and deployed vision and document-AI models: 97% OCR accuracy on factory floors (80% less manual data entry) and 93% field-level extraction across 15+ entity types on medical claims.",
+            "Built telemetry anomaly detection for 50+ forklifts across 4 production lines: 92% detection accuracy and 7 fewer hours of downtime a day.",
+            "Rising Star Award and Certificate of Appreciation (2024); mentored four interns (2025).",
+          ] },
         { title: "Project Intern", period: "Aug 2022–May 2023",
-          desc: "Built a telemetry data-analysis module, porting it from Python to .NET." },
+          desc: "Built Python/.NET data-processing services (Pandas ETL inside C# ASP.NET apps), cutting data-retrieval latency by 40%." },
       ],
     },
   ],
@@ -147,23 +161,25 @@ const CONFIG = {
     {
       degree:  "MS, Information Systems",
       school:  "University of Maryland, College Park · Smith School of Business",
-      period:  "Expected Dec 2026",
-      details: ["GPA 3.88", "AGA Datathon 2026 — National Finalist"],
+      period:  "Aug 2025 – Dec 2026 (expected)",
+      details: ["GPA 3.88 / 4", "AGA Datathon 2026 Finalist: led a five-member team analyzing 10+ years of federal spending across 100+ agencies"],
     },
     {
       degree:  "B.E., Computer Science",
       school:  "Pune University",
-      period:  "2019–2023",
+      period:  "Aug 2019 – Jul 2023",
       details: ["GPA 8.64 / 10"],
     },
   ],
 
   /* ---------- SKILLS ---------- */
   skillGroups: [
-    { title: "AI / ML",          items: ["Agentic AI", "RAG", "Knowledge graphs", "Computer vision & OCR", "PyTorch", "TensorFlow", "Hugging Face"] },
-    { title: "Agent frameworks", items: ["LangChain", "LangGraph", "MCP"] },
-    { title: "Languages",        items: ["Python", "C/C++", "SQL"] },
-    { title: "Infra",            items: ["AWS", "Docker", "FastAPI", "Redis"] },
+    { title: "AI & agents",          items: ["LLMs (GPT, Claude)", "Agentic AI & multi-agent orchestration", "Tool calling", "MCP", "RAG", "Knowledge graphs", "Evals & tracing", "Guardrails", "Human-in-the-loop", "Document AI & OCR", "Computer vision"] },
+    { title: "Client delivery",      items: ["Discovery & requirements", "Problem framing", "Rapid prototyping", "Client demos", "Stakeholder communication", "Documentation & training"] },
+    { title: "Frameworks",           items: ["LangChain", "LangGraph", "OpenAI Responses API", "Anthropic API", "Pydantic", "FastAPI", "React", "PyTorch", "TensorFlow", "Hugging Face", "PaddleOCR"] },
+    { title: "Languages",            items: ["Python", "TypeScript", "JavaScript", "SQL", "C#", "C/C++"] },
+    { title: "Data",                 items: ["Redis", "Neo4j", "Qdrant", "Elasticsearch", "MongoDB", "MySQL"] },
+    { title: "Cloud & integrations", items: ["AWS (Cognito, EC2, S3)", "Azure", "Docker", "SAP ERP", "REST APIs", "WebSockets", "OAuth2"] },
   ],
 
   /* ---------- CONTACT ---------- */
@@ -193,6 +209,8 @@ const CONFIG = {
     --grey-border:#D1D9E6;
     --white:      #ffffff;
     --bg:         #F7F9FC;
+    --connector-dot:  #A0AEC0;
+    --connector-line: #CBD5E0;
   }
 
   html { scroll-behavior: smooth; }
@@ -362,13 +380,25 @@ const CONFIG = {
   .exp-period { font-size: 0.75rem; color: var(--grey-mid); white-space: nowrap; margin-left: 12px; background: var(--grey-light); padding: 2px 8px; border-radius: 20px; }
   .exp-desc { font-size: 0.88rem; color: var(--grey-dark); line-height: 1.65; }
 
-  /* Multi-role company: roles shown as a progression */
-  .exp-roles { display: flex; flex-direction: column; gap: 16px; margin-top: 6px; }
-  .exp-subrole { position: relative; padding-left: 20px; border-left: 2px solid var(--grey-border); }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .exp-bullets li {
+    font-size: 0.88rem; color: var(--grey-dark); line-height: 1.6;
+    padding-left: 16px; position: relative;
+  }
+  .exp-bullets li::before { content: '·'; position: absolute; left: 4px; top: -1px; color: var(--navy-mid); font-weight: 700; font-size: 1.1rem; }
+
+  /* Multi-role company: LinkedIn-style progression — a dot per role, joined by a line */
+  .exp-roles { display: flex; flex-direction: column; gap: 18px; margin-top: 12px; }
+  .exp-subrole { position: relative; padding-left: 28px; }
   .exp-subrole::before {
-    content: ''; position: absolute; left: -6px; top: 6px;
-    width: 10px; height: 10px; border-radius: 50%;
-    background: var(--white); border: 2px solid var(--blue-acc);
+    content: ''; position: absolute; left: 0; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--connector-dot);
+  }
+  .exp-subrole:not(:last-child)::after {
+    content: ''; position: absolute; left: 5px; top: 24px; bottom: -18px;
+    width: 2px; border-radius: 1px;
+    background: var(--connector-line);
   }
   .exp-subrole-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
   .exp-subrole-title { font-size: 0.95rem; font-weight: 700; color: var(--navy-mid); }
@@ -411,6 +441,8 @@ const CONFIG = {
   .skill-row:nth-child(2) .skill-pill { background:#EAF0FF; border-color:#B8CCEF; color:#1a3561; }
   .skill-row:nth-child(3) .skill-pill { background:#F0F4F8; border-color:#D1DCE8; color:#2d4a6b; }
   .skill-row:nth-child(4) .skill-pill { background:#F5F6FA; border-color:#D8DCE8; color:#3a4a5c; }
+  .skill-row:nth-child(5) .skill-pill { background:#EDF2F7; border-color:#C8D6E5; color:#2c3e50; }
+  .skill-row:nth-child(6) .skill-pill { background:#EEF4FF; border-color:#C7D9F5; color:#1E3A6E; }
   .skill-pill:hover { background: var(--navy-mid) !important; color: #fff !important; border-color: var(--navy-mid) !important; }
 
   /* ── CONTACT ── */
@@ -602,6 +634,8 @@ if (CONFIG.theme === "dark") {
   root.style.setProperty("--grey-mid",    "#7A91AA");
   root.style.setProperty("--grey-light",  "#162340");
   root.style.setProperty("--grey-border", "#1E3A6E");
+  root.style.setProperty("--connector-dot",  "#7A91AA");
+  root.style.setProperty("--connector-line", "#2A4A7E");
   root.classList.add("dark");
 }
 document.body.style.setProperty("--site-font", `'${CONFIG.font}'`);
@@ -649,6 +683,10 @@ $("cases-grid").innerHTML = CONFIG.caseStudies.map(c => {
 }).join("");
 
 /* Experience */
+const roleBody = r => r.bullets
+  ? `<ul class="exp-bullets">${r.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
+  : `<p class="exp-desc">${esc(r.desc)}</p>`;
+
 $("exp-list").innerHTML = CONFIG.experience.map(e => {
   const loc = e.location ? ` <span class="exp-loc">· ${esc(e.location)}</span>` : "";
   if (e.roles.length === 1) {
@@ -662,7 +700,7 @@ $("exp-list").innerHTML = CONFIG.experience.map(e => {
       </div>
       <div class="exp-period">${esc(r.period)}</div>
     </div>
-    <p class="exp-desc">${esc(r.desc)}</p>
+    ${roleBody(r)}
   </div>`;
   }
   /* Several roles at one company: company on top, roles as a progression */
@@ -673,14 +711,14 @@ $("exp-list").innerHTML = CONFIG.experience.map(e => {
           <span class="exp-subrole-title">${esc(r.title)}</span>
           <span class="exp-subrole-period">${esc(r.period)}</span>
         </div>
-        <p class="exp-desc">${esc(r.desc)}</p>
+        ${roleBody(r)}
       </div>`).join("");
   return `
   <div class="card exp-card reveal">
     <div class="exp-header">
       <div>
         <div class="exp-role">${esc(e.company)}${formerly}</div>
-        <div class="exp-company">${e.roles.length} roles${loc}</div>
+        <div class="exp-company">${esc(e.duration || e.roles.length + " roles")}${loc}</div>
       </div>
       <div class="exp-period">${esc(e.period || "")}</div>
     </div>

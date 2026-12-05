@@ -69,7 +69,7 @@ const CONFIG = {
      "Outcome" are highlighted. */
   caseStudies: [
     {
-      title: "Brainwave: plain-English questions across a client's ERP, CRM and HRMS",
+      title: "Brainwave: self-serve analytics across a client's ERP, CRM and HRMS",
       meta:  "Actin Technologies · Enterprise analytics · 2023–2025",
       steps: [
         { label: "Problem", text: "Client leadership's data sat in siloed ERP, CRM and HRMS systems, and most answers came from manual reports." },
@@ -89,15 +89,15 @@ const CONFIG = {
       tags: ["Agents", "React", "FastAPI", "Redis", "AWS", "Production"],
     },
     {
-      title: "From screen recording to approved, runnable agent",
-      meta:  "Krama AI · UMD capstone · Aug 2026–present",
+      title: "Camera-based meter reading that won the team's first customer",
+      meta:  "Actin Technologies · Manufacturing · 2023–2025",
       steps: [
-        { label: "Problem", text: "Non-technical teams know their workflows but can't describe them well enough to automate." },
-        { label: "Built",   text: "A vision pipeline (OpenAI Responses API) that turns screen recordings of real work into validated automation proposals with evidence citations and uncertainty flags. I own the agent-generation layer, which compiles approved proposals into agents that call business systems through remote MCP servers and OAuth2 connectors, with read-only tool allowlists, step-level tracing and audit logging." },
-        { label: "Guardrails", text: "Agents treat inputs and tool output as evidence, never instructions, cite a source for every claim, and compute numbers with code instead of generating them. Output checks verify every cited quote against its source." },
-        { label: "Outcome", text: "A human-in-the-loop flow running against Canvas LMS. AI drafts, a reviewer approves, and only approved work is written back and verified." },
+        { label: "Ask",     text: "A manufacturing client wanted their handwritten meter logbooks digitized." },
+        { label: "Reframe", text: "Digitizing logbooks would keep a manual, error-prone process in place. I proposed reading the meters directly with cameras instead." },
+        { label: "Built",   text: "A fine-tuned computer-vision pipeline (PaddleOCR, DBNet, ABINet) that reads analog gauges, 7-segment displays and engraved text, deployed on the client's factory floor." },
+        { label: "Outcome", text: "97% OCR accuracy and 80% less manual data entry. The demo won the team its first customer." },
       ],
-      tags: ["Agents", "MCP", "OAuth2", "Vision LLMs", "Guardrails", "Human-in-the-loop"],
+      tags: ["Computer vision", "OCR", "PaddleOCR", "PyTorch", "Customer discovery"],
     },
     {
       title: "SalesSignal: multi-agent B2B sales intelligence",
@@ -161,7 +161,7 @@ const CONFIG = {
       degree:  "MS, Information Systems",
       school:  "University of Maryland, College Park · Smith School of Business",
       period:  "Aug 2025 – Dec 2026 (expected)",
-      details: ["GPA 3.88 / 4", "AGA Datathon 2026 Finalist: led a five-member team analyzing 10+ years of federal spending across 100+ agencies"],
+      details: ["GPA 3.88 / 4"],
     },
     {
       degree:  "B.E., Computer Science",

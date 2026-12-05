@@ -73,7 +73,7 @@ const CONFIG = {
       meta:  "Actin Technologies · Enterprise analytics · 2023–2025",
       steps: [
         { label: "Problem", text: "Client leadership's data sat in siloed ERP, CRM and HRMS systems, and most answers came from manual reports." },
-        { label: "Built",   text: "A multi-agent LLM platform (LangChain, star-topology orchestration) with agent hand-offs and tool selection over the client's SAP ERP, CRM and HRMS data. I scoped requirements with client leadership and defined the business metrics." },
+        { label: "Built",   text: "I architected and built the platform in LangChain with star-topology orchestration: a central orchestrator routes each question to specialist agents, which select tools and query the client's SAP ERP, CRM and HRMS through function calling, with failure handling across hand-offs and tool calls. I also scoped requirements with client leadership and defined the business metrics." },
         { label: "Outcome", text: "Operationalized 25+ business metrics and automated 60% of manual reporting." },
       ],
       tags: ["Multi-agent", "LangChain", "Tool calling", "SAP ERP", "Python"],
@@ -82,19 +82,18 @@ const CONFIG = {
       title: "Agentic troubleshooting copilot for enterprise support engineers",
       meta:  "ArtaSupport.ai · Enterprise cloud security · Summer 2026",
       steps: [
-        { label: "Problem", text: "Support engineers at an enterprise cloud-security client looked up fixes by hand across 1,000+ runbooks during customer calls." },
-        { label: "Built",   text: "On a small team, built and maintained a copilot (React, FastAPI) that turns those runbooks into interactive diagnostic decision graphs and walks engineers step by step to a fix. I also added live call context, so the copilot knows what's being said on the customer's Zoom call." },
-        { label: "Outcome", text: "In production with the client; average time-to-resolution fell from ~20 to ~5 minutes." },
+        { label: "Problem", text: "For an enterprise cloud-security client's support team, finding the right fix during a live customer call meant searching through 1,000+ runbooks." },
+        { label: "Built",   text: "On a small team, I built and maintained a copilot (React, FastAPI) that turns those runbooks into interactive diagnostic decision graphs and guides engineers step by step to a resolution. I also added live call context, so the copilot follows what's being said on the customer's Zoom call." },
+        { label: "Outcome", text: "Running in production with the client, cutting average time-to-resolution from ~20 to ~5 minutes." },
       ],
       tags: ["Agents", "React", "FastAPI", "Redis", "AWS", "Production"],
     },
     {
-      title: "Camera-based meter reading that won the team's first customer",
+      title: "Camera-based checkpoint reading that won the team's first customer",
       meta:  "Actin Technologies · Manufacturing · 2023–2025",
       steps: [
-        { label: "Ask",     text: "A manufacturing client wanted their handwritten meter logbooks digitized." },
-        { label: "Reframe", text: "Digitizing logbooks would keep a manual, error-prone process in place. I proposed reading the meters directly with cameras instead." },
-        { label: "Built",   text: "A fine-tuned computer-vision pipeline (PaddleOCR, DBNet, ABINet) that reads analog gauges, 7-segment displays and engraved text, deployed on the client's factory floor." },
+        { label: "Problem", text: "A manufacturing client asked to digitize its handwritten checkpoint logbooks. That would only have preserved a manual, error-prone process; the stronger move was reading the checkpoints directly with cameras instead." },
+        { label: "Built",   text: "I fine-tuned and deployed a computer-vision pipeline (PaddleOCR, DBNet, ABINet) on the client's factory floor that reads analog gauges, 7-segment displays and engraved text." },
         { label: "Outcome", text: "97% OCR accuracy and 80% less manual data entry. The demo won the team its first customer." },
       ],
       tags: ["Computer vision", "OCR", "PaddleOCR", "PyTorch", "Customer discovery"],
@@ -146,7 +145,7 @@ const CONFIG = {
           bullets: [
             "Worked on site with manufacturing, insurance and enterprise clients, from first conversation to production and handoff.",
             "Built Brainwave, a multi-agent platform over client ERP, CRM and HRMS data that automated 60% of manual reporting.",
-            "Won the team's first customer by proposing camera-based meter reading instead of digitizing paper notebooks.",
+            "Won the team's first customer with camera-based checkpoint reading in place of handwritten logbooks.",
             "Rising Star Award; mentored four interns.",
           ] },
         { title: "Project Intern", period: "Aug 2022–May 2023",

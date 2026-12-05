@@ -120,7 +120,7 @@ const CONFIG = {
       location: "College Park, MD",
       roles: [
         { title: "Teaching Assistant", period: "Fall 2026",
-          desc: "Office hours and grading for statistics and machine learning." },
+          desc: "Conducted office hours and evaluated coursework for statistics and machine learning courses." },
       ],
     },
     {
@@ -129,27 +129,29 @@ const CONFIG = {
       roles: [
         { title: "AI Engineering Intern", period: "Jun–Aug 2026",
           bullets: [
-            "Built and maintained an agentic troubleshooting copilot for an enterprise cloud-security client's support team; time-to-resolution fell from ~20 to ~5 minutes.",
-            "Added live call context and shipped fixes and features to the client's production environment.",
+            "Engineered and maintained an agentic troubleshooting copilot for an enterprise cloud-security support team, reducing time-to-resolution from approximately 20 minutes to 5 minutes.",
+            "Developed a real-time Zoom transcription integration and a Redis-backed contextual memory layer, enabling the copilot to incorporate live conversation context into its responses.",
+            "Delivered production fixes and feature enhancements directly to the client's environment.",
           ] },
       ],
     },
     {
       company:  "Actin Technologies",
-      formerly: "Kloudq Technologies",
+      formerly: "Kloudq",
       location: "Pune, India",
       period:   "Aug 2022–Jul 2025",
       duration: "3 yrs",
+      summary:  "First engineer on a three-person AI team, leading client engagements from initial discovery and solution design through production deployment and handoff.",
       roles: [
         { title: "AI Solutions Engineer", period: "Aug 2023–Jul 2025",
           bullets: [
-            "Worked on site with manufacturing, insurance and enterprise clients, from first conversation to production and handoff.",
-            "Built Brainwave, a multi-agent platform over client ERP, CRM and HRMS data that automated 60% of manual reporting.",
-            "Won the team's first customer with camera-based checkpoint reading in place of handwritten logbooks.",
-            "Rising Star Award; mentored four interns.",
+            "Secured the team's first customer by reframing a manufacturer's request to digitize handwritten checkpoint logs into a camera-based computer-vision solution. Engineered pipelines to read analog dials, 7-segment displays and engraved text at production and quality-assurance checkpoints.",
+            "Architected and developed Brainwave, a multi-agent platform that enabled natural-language querying across ERP, CRM and HRMS systems. Initially built to give plain-English access to financial data, the platform evolved to automate 60% of manual reporting.",
+            "Fine-tuned document AI models for insurance claims processing and developed anomaly detection systems for equipment telemetry.",
+            "Received the Rising Star Award and mentored four interns.",
           ] },
         { title: "Project Intern", period: "Aug 2022–May 2023",
-          desc: "Python/.NET data services; cut data-retrieval latency by 40%." },
+          desc: "Ported a Python-based telemetry analysis module to .NET, reducing data retrieval latency by 40%." },
       ],
     },
   ],
@@ -410,6 +412,7 @@ const CONFIG = {
   .exp-bullets li::before { content: '·'; position: absolute; left: 4px; top: -1px; color: var(--navy-mid); font-weight: 700; font-size: 1.1rem; }
 
   /* Multi-role company: LinkedIn-style progression — a dot per role, joined by a line */
+  .exp-summary { margin-bottom: 4px; }
   .exp-roles { display: flex; flex-direction: column; gap: 18px; margin-top: 12px; }
   .exp-subrole { position: relative; padding-left: 28px; }
   .exp-subrole::before {
@@ -761,6 +764,7 @@ $("exp-list").innerHTML = CONFIG.experience.map(e => {
       </div>
       <div class="exp-period">${esc(e.period || "")}</div>
     </div>
+    ${e.summary ? `<p class="exp-desc exp-summary">${esc(e.summary)}</p>` : ""}
     <div class="exp-roles">${roles}</div>
   </div>`;
 }).join("");

@@ -382,11 +382,11 @@ const CONFIG = {
   .principle-text { font-size: .97rem; color: var(--muted); }
 
   /* ── SELECTED WORK ── */
-  .cases { display: flex; flex-direction: column; gap: 28px; }
-  .case .bezel-inner { padding: 34px 36px 36px; }
-  .case-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 28px; }
-  .case-title { font-size: clamp(1.3rem, 2.2vw, 1.65rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; margin-bottom: 8px; max-width: 32em; }
-  .case-meta { font-size: .98rem; color: var(--muted); }
+  .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .case .bezel-inner { display: flex; flex-direction: column; padding: 26px; }
+  .case-head { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+  .case-title { font-size: clamp(1.15rem, 1.6vw, 1.3rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .case-meta { font-size: .9rem; color: var(--muted); }
   .case-meta b { font-weight: 500; color: var(--text); }
   .case-link {
     flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px;
@@ -396,21 +396,23 @@ const CONFIG = {
   .case-link:hover { background: rgba(255,255,255,.08); }
 
   .panel {
+    flex: 1; display: flex; flex-direction: column;
     border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: #121212;
     box-shadow: 0 20px 50px rgba(0,0,0,.35);
   }
-  .steps { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
-  .step { padding: 24px 26px 26px; border-left: 1px solid var(--line); }
-  .step:first-child { border-left: 0; }
+  .steps { flex: 1; display: flex; flex-direction: column; }
+  .step { padding: 16px 20px; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: 0; }
+  .step.outcome { flex: 1; }
   .step-label {
-    display: flex; gap: 8px; margin-bottom: 10px;
-    font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    display: flex; gap: 8px; margin-bottom: 6px;
+    font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
   }
   .step-label span { color: var(--faint); }
-  .step-text { font-size: .95rem; line-height: 1.6; color: var(--text-2); }
+  .step-text { font-size: .9rem; line-height: 1.58; color: var(--text-2); }
   .step.outcome { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0)); }
-  .step.outcome .step-text { font-size: 1.02rem; color: var(--text); }
-  .panel-foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 26px; border-top: 1px solid var(--line); }
+  .step.outcome .step-text { font-size: .96rem; color: var(--text); }
+  .panel-foot { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 20px; border-top: 1px solid var(--line); }
   .tag {
     font-family: var(--mono); font-size: .72rem; color: var(--text-2);
     padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass);
@@ -527,9 +529,7 @@ const CONFIG = {
     .hero-visual { order: -1; }
     .photo-frame { max-width: 280px; margin: 0; }
     .principles { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr; }
-    .step { border-left: 0; border-top: 1px solid var(--line); }
-    .step:first-child { border-top: 0; }
+    .cases { grid-template-columns: 1fr; }
     .exp-item, .skill-row { grid-template-columns: 1fr; gap: 12px; }
     .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   }
@@ -546,10 +546,9 @@ const CONFIG = {
     .hero-photo { border-radius: 15px; }
     .section { padding-top: 104px; }
     .edu { grid-template-columns: 1fr; }
-    .case .bezel-inner { padding: 24px 18px 20px; }
-    .case-head { flex-direction: column; gap: 16px; }
-    .step { padding: 20px; }
-    .panel-foot { padding: 14px 20px; }
+    .case .bezel-inner { padding: 22px 18px 20px; }
+    .step { padding: 16px 18px; }
+    .panel-foot { padding: 14px 18px; }
     .exp-subrole-head { flex-direction: column; gap: 2px; }
     .contact-link { flex-direction: column; align-items: flex-start; gap: 4px; }
     .contact-link-val { text-align: left; }
@@ -751,7 +750,7 @@ $("cases").innerHTML = CONFIG.caseStudies.map(c => {
       ${link}
     </div>
     <div class="panel">
-      <div class="steps" style="--n:${c.steps.length}">${steps}</div>
+      <div class="steps">${steps}</div>
       <div class="panel-foot">${c.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
     </div>
   </div></article>`;

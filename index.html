@@ -56,10 +56,6 @@ const CONFIG = {
     { value: 25, suffix: "+", label: "business metrics operationalized", source: "Brainwave" },
   ],
 
-  /* ---------- SKILLS TICKER ----------
-     The endless scrolling band between Selected work and Experience. */
-  ticker: ["LangChain", "LangGraph", "Claude", "OpenAI", "MCP", "RAG", "FastAPI", "React", "PyTorch", "PaddleOCR", "Redis", "Neo4j", "Qdrant", "AWS", "Docker", "SAP ERP", "Python", "TypeScript"],
-
   /* ---------- HOW I WORK ---------- */
   principles: [
     {
@@ -184,7 +180,8 @@ const CONFIG = {
     },
   ],
 
-  /* ---------- SKILLS ---------- */
+  /* ---------- SKILLS ----------
+     Each group scrolls as its own ticker beside its label. */
   skillGroups: [
     { title: "AI & agents",          items: ["LLMs (GPT, Claude)", "Agentic AI & multi-agent orchestration", "Tool calling", "MCP", "RAG", "Knowledge graphs", "Evals & tracing", "Guardrails", "Human-in-the-loop", "Document AI & OCR", "Computer vision"] },
     { title: "Client delivery",      items: ["Discovery & requirements", "Problem framing", "Rapid prototyping", "Client demos", "Stakeholder communication", "Documentation & training"] },
@@ -488,15 +485,30 @@ const CONFIG = {
 
   /* ── SKILLS ── */
   .skills { border-top: 1px solid var(--line); }
-  .skill-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-  .skill-label { padding-top: 7px; font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .skill-pill {
-    font-size: .9rem; color: var(--text-2); padding: 6px 14px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--glass);
-    transition: color .2s, border-color .2s, background .2s;
+  .skill-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .skill-label { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+  /* Each group scrolls as a ticker; odd rows run the other way */
+  .skill-ticker {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
   }
-  .skill-pill:hover { color: var(--text); border-color: var(--line-2); background: rgba(255,255,255,.08); }
+  .skill-track { display: flex; width: max-content; animation: marquee var(--dur, 40s) linear infinite; }
+  .skill-row:nth-child(even) .skill-track { animation-direction: reverse; }
+  .skill-row:hover .skill-track { animation-play-state: paused; }
+  .skill-group { display: flex; flex-shrink: 0; }
+  .skill-item {
+    display: inline-flex; align-items: center; gap: 24px; padding-right: 24px; white-space: nowrap;
+    font-family: var(--display); font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 500; letter-spacing: -0.01em;
+    color: var(--text-2); transition: color .2s;
+  }
+  .skill-item:hover { color: var(--text); }
+  .skill-item::after {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; opacity: .85;
+    background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   /* ── CONTACT ── */
   .contact { padding-bottom: 140px; }
@@ -594,7 +606,6 @@ const CONFIG = {
   .theme-ocean .panel { background: rgba(16, 18, 20, .84); }
   .theme-ocean .step.outcome { background: linear-gradient(180deg, rgba(100,190,255,.08), rgba(100,190,255,0)); }
   .theme-ocean .step.outcome .step-label { color: var(--accent); }
-  .theme-ocean .skill-pill:hover { border-color: rgba(127,207,255,.4); }
   .theme-ocean .contact-link:hover { background: rgba(127,207,255,.05); }
 
   /* a second, softer orb behind "Let's connect" */
@@ -618,28 +629,6 @@ const CONFIG = {
   .stat-label { margin-top: 14px; font-size: .95rem; color: var(--text-2); max-width: 17em; }
   .stat-src { margin-top: 10px; font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-
-  /* ── SKILLS TICKER ── */
-  .ticker {
-    margin-top: 120px; padding: 26px 0; overflow: hidden;
-    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-            mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  }
-  .ticker-track { display: flex; width: max-content; animation: marquee var(--dur, 50s) linear infinite; }
-  .ticker:hover .ticker-track { animation-play-state: paused; }
-  .ticker-group { display: flex; flex-shrink: 0; }
-  .ticker-item {
-    display: inline-flex; align-items: center; gap: 30px; padding-right: 30px; white-space: nowrap;
-    font-family: var(--display); font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 500; letter-spacing: -0.02em;
-    color: var(--text-2); transition: color .2s;
-  }
-  .ticker-item:hover { color: var(--text); }
-  .ticker-item::after {
-    content: ''; width: 7px; height: 7px; border-radius: 50%; opacity: .85;
-    background: var(--accent); box-shadow: 0 0 10px var(--accent-glow);
-  }
-  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   /* ── CURSOR SPOTLIGHT ON CARDS ── */
   .bezel-inner { position: relative; }
@@ -680,8 +669,9 @@ const CONFIG = {
     .reveal { opacity: 1; transform: none; transition: none; }
     .pill-ind { transition: none; }
     .orb::after { animation: none; }
-    .ticker { overflow-x: auto; }
-    .ticker-track { animation: none; }
+    .skill-ticker { -webkit-mask-image: none; mask-image: none; }
+    .skill-track { animation: none; width: auto; }
+    .skill-group { flex-wrap: wrap; flex-shrink: 1; row-gap: 8px; }
   }
 
   /* ── RESPONSIVE ── */
@@ -700,7 +690,6 @@ const CONFIG = {
     .stat:nth-child(3) { border-left: 0; padding-left: 0; }
     .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
     .stat { padding: 26px 18px 24px; }
-    .ticker { margin-top: 96px; padding: 20px 0; }
   }
   @media (max-width: 760px) {
     .topbar { grid-template-columns: 1fr; padding-top: 16px; padding-bottom: 22px; }
@@ -789,9 +778,6 @@ const CONFIG = {
     <div class="cases" id="cases"></div>
   </div>
 </section>
-
-<!-- SKILLS TICKER -->
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker-track"></div></div>
 
 <!-- EXPERIENCE -->
 <section class="section" id="experience">
@@ -991,7 +977,8 @@ $("edu").innerHTML = CONFIG.education.map(e => `
 $("skills-list").innerHTML = CONFIG.skillGroups.map(g => `
   <div class="skill-row reveal">
     <div class="skill-label">${esc(g.title)}</div>
-    <div class="skill-pills">${g.items.map(i => `<span class="skill-pill">${esc(i)}</span>`).join("")}</div>
+    <ul class="sr-only">${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+    <div class="skill-ticker" aria-hidden="true"><div class="skill-track"></div></div>
   </div>`).join("");
 
 /* Contact */
@@ -1042,10 +1029,25 @@ if (!reduceMotion) {
   countObs.observe($("stats"));
 }
 
-/* Skills ticker: the list twice, so the loop is seamless */
-const tickerItems = CONFIG.ticker.map(t => `<span class="ticker-item">${esc(t)}</span>`).join("");
-$("ticker-track").innerHTML = `<div class="ticker-group">${tickerItems}</div><div class="ticker-group">${tickerItems}</div>`;
-$("ticker-track").style.setProperty("--dur", Math.max(30, CONFIG.ticker.length * 3) + "s");
+/* Skills: each group is a ticker. The items repeat until they're wider than
+   the row, then the whole run is doubled so the loop has no visible seam. */
+function buildSkillTickers() {
+  document.querySelectorAll(".skill-ticker").forEach((tk, i) => {
+    const one = CONFIG.skillGroups[i].items.map(t => `<span class="skill-item">${esc(t)}</span>`).join("");
+    const track = tk.querySelector(".skill-track");
+    if (reduceMotion) { track.innerHTML = `<div class="skill-group">${one}</div>`; return; }
+    track.innerHTML = `<div class="skill-group">${one}</div>`;
+    const w1 = track.firstElementChild.scrollWidth || 1;
+    const reps = Math.max(1, Math.ceil(tk.clientWidth / w1));
+    const run = one.repeat(reps);
+    track.innerHTML = `<div class="skill-group">${run}</div><div class="skill-group">${run}</div>`;
+    track.style.setProperty("--dur", Math.round(w1 * reps / 38) + "s");   /* ~38px per second */
+  });
+}
+buildSkillTickers();
+document.fonts && document.fonts.ready.then(buildSkillTickers);
+let tickerResize = 0;
+addEventListener("resize", () => { clearTimeout(tickerResize); tickerResize = setTimeout(buildSkillTickers, 200); });
 
 /* Mouse-only effects: card spotlight + tilt, and the hero orb */
 if (finePointer && !reduceMotion) {

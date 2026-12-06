@@ -525,16 +525,18 @@ const CONFIG = {
   }
   .theme-ocean .orb {
     height: 1500px;
+    /* a broad, even wash across the top rather than a single bright point */
     background:
-      radial-gradient(90% 70% at 50% 0%, rgba(0,106,195,.55) 0%, rgba(0,99,155,.30) 34%, rgba(0,51,85,.14) 60%, rgba(0,51,85,0) 86%);
+      radial-gradient(130% 75% at 50% 0%, rgba(0,106,195,.22) 0%, rgba(0,106,195,0) 70%),
+      linear-gradient(180deg, rgba(0,78,128,.42) 0%, rgba(0,62,105,.26) 30%, rgba(0,51,85,.12) 58%, rgba(0,51,85,0) 90%);
     -webkit-mask-image: linear-gradient(#000 55%, transparent 100%);
             mask-image: linear-gradient(#000 55%, transparent 100%);
   }
   .theme-ocean .orb::after {
-    background: radial-gradient(34% 30% at 50% 0%, rgba(127,207,255,.24), rgba(127,207,255,0) 70%);
-    animation: breathe 9s ease-in-out infinite;
+    background: radial-gradient(110% 55% at 50% 0%, rgba(127,207,255,.07), rgba(127,207,255,0) 75%);
+    animation: breathe 10s ease-in-out infinite;
   }
-  @keyframes breathe { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+  @keyframes breathe { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
 
   /* film grain, keeps the blue gradient from banding */
   .theme-ocean body::after {

@@ -277,7 +277,7 @@ const CONFIG = {
     box-shadow: 0 0 12px 2px rgba(255,255,255,.5);
   }
 
-  /* ── HERO: a browser window ── */
+  /* ── HERO: a framed panel ── */
   .hero { padding: 118px 24px 0; }
   .window {
     position: relative; max-width: 1180px; margin: 0 auto; padding: 8px;
@@ -293,25 +293,10 @@ const CONFIG = {
     background: radial-gradient(120% 90% at 50% 0%, #262626 0%, #171717 55%, #121212 100%);
     box-shadow: 0 40px 100px rgba(0,0,0,.55);
   }
-  .window-bar {
-    position: relative; height: 40px; display: flex; align-items: center; padding: 0 18px;
-    background: linear-gradient(90deg, #222 0%, #575757 50%, #222 100%);
-    border-bottom: 1px solid rgba(0,0,0,.45);
-  }
-  .dots { display: flex; gap: 8px; }
-  .dots i { display: block; width: 11px; height: 11px; border-radius: 50%; }
-  .dots i:nth-child(1) { background: #ff5f57; }
-  .dots i:nth-child(2) { background: #febc2e; }
-  .dots i:nth-child(3) { background: #28c840; }
-  .window-url {
-    position: absolute; left: 50%; transform: translateX(-50%);
-    font-family: var(--mono); font-size: .72rem; letter-spacing: .02em; color: rgba(255,255,255,.72);
-  }
-  .window-plus { margin-left: auto; font-size: 1.1rem; line-height: 1; color: rgba(255,255,255,.4); }
 
   .hero-body {
     display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
-    gap: 56px; align-items: center; padding: 84px 72px 160px;
+    gap: 56px; align-items: center; padding: 96px 72px 160px;
   }
   .hero-body.no-photo { grid-template-columns: 1fr; }
   .hero-name {
@@ -414,9 +399,6 @@ const CONFIG = {
     border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: #121212;
     box-shadow: 0 20px 50px rgba(0,0,0,.35);
   }
-  .panel-bar { height: 30px; display: flex; align-items: center; padding: 0 14px; background: #1b1b1b; border-bottom: 1px solid var(--line); }
-  .panel-bar .dots { gap: 6px; }
-  .panel-bar .dots i { width: 9px; height: 9px; }
   .steps { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
   .step { padding: 24px 26px 26px; border-left: 1px solid var(--line); }
   .step:first-child { border-left: 0; }
@@ -559,7 +541,6 @@ const CONFIG = {
     .hero { padding: 90px 12px 0; }
     .window { padding: 5px; border-radius: 22px; }
     .window-inner { border-radius: 17px; }
-    .window-url { display: none; }
     .hero-body { padding: 36px 22px 150px; }
     .photo-frame { max-width: 210px; padding: 5px; border-radius: 20px; }
     .hero-photo { border-radius: 15px; }
@@ -601,11 +582,6 @@ const CONFIG = {
 <section class="hero" id="top">
   <div class="window">
     <div class="window-inner">
-      <div class="window-bar" aria-hidden="true">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span class="window-url">manas2409.github.io</span>
-        <span class="window-plus">+</span>
-      </div>
       <div class="hero-body" id="hero-body">
         <div class="hero-text">
           <h1 class="hero-name" id="hero-name"></h1>
@@ -775,7 +751,6 @@ $("cases").innerHTML = CONFIG.caseStudies.map(c => {
       ${link}
     </div>
     <div class="panel">
-      <div class="panel-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span></div>
       <div class="steps" style="--n:${c.steps.length}">${steps}</div>
       <div class="panel-foot">${c.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
     </div>

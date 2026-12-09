@@ -306,7 +306,7 @@ const CONFIG = {
   }
 
   /* ── HERO: a framed panel ── */
-  .hero { padding: 118px var(--gutter) 0; }
+  .hero { padding: 92px var(--gutter) 0; }
   .window {
     position: relative; max-width: var(--max); margin: 0 auto; padding: 8px;
     border-radius: 30px; border: 1px solid var(--line); background: rgba(255,255,255,.015);
@@ -324,7 +324,7 @@ const CONFIG = {
 
   .hero-body {
     display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
-    gap: 56px; align-items: center; padding: 96px 72px 160px;
+    gap: 56px; align-items: center; padding: 56px 72px 150px;
   }
   .hero-body.no-photo { grid-template-columns: 1fr; }
   .hero-name {
@@ -349,7 +349,9 @@ const CONFIG = {
   .hero-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
   .photo-frame {
-    width: 100%; max-width: 460px; margin-left: auto; padding: 7px; border-radius: 26px;
+    /* sized from the screen height so the whole photo fits in the first view */
+    width: 100%; max-width: clamp(280px, calc((100vh - 240px) * .8), 460px);
+    margin-left: auto; padding: 7px; border-radius: 26px;
     background: linear-gradient(180deg, #2b2b2b, #171717); border: 1px solid var(--line-2);
     box-shadow: 0 30px 60px rgba(0,0,0,.5);
   }
@@ -689,7 +691,7 @@ const CONFIG = {
 
   /* ── RESPONSIVE ── */
   @media (max-width: 1080px) {
-    .hero-body { padding: 64px 44px 160px; gap: 40px; }
+    .hero-body { padding: 48px 44px 150px; gap: 40px; }
   }
   @media (max-width: 900px) {
     .hero-body { grid-template-columns: 1fr; }

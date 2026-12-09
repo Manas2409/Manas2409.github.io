@@ -708,7 +708,7 @@ const CONFIG = {
     .topbar { grid-template-columns: 1fr; padding-top: 16px; padding-bottom: 22px; }
     .top-links { display: none; }
     .pill { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); }
-    .pill a { padding: 8px 14px; font-size: .86rem; }
+    .pill a { padding: 8px 11px; font-size: .84rem; }
     .hero { padding-top: 90px; }
     .window { padding: 5px; border-radius: 22px; }
     .window-inner { border-radius: 17px; }
@@ -740,6 +740,7 @@ const CONFIG = {
   </a>
   <nav class="pill" id="pill" aria-label="Sections">
     <span class="pill-ind" id="pill-ind" aria-hidden="true"></span>
+    <a href="#top">Home</a>
     <a href="#work">Work</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
@@ -864,6 +865,7 @@ const CONFIG = {
     <div class="foot-cols">
       <div class="foot-col">
         <h4>Main</h4>
+        <a href="#top">Home</a>
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
@@ -1172,7 +1174,8 @@ function showPage(first) {
 const pillLinks = [...document.querySelectorAll("#pill a")];
 const pillInd = $("pill-ind");
 function syncPill() {
-  const target = pillLinks.find(a => a.getAttribute("href") === "#" + currentPage);
+  const page = PAGES.find(p => p.id === currentPage);
+  const target = page && pillLinks.find(a => a.getAttribute("href") === page.href);
   pillLinks.forEach(a => {
     a.classList.toggle("active", a === target);
     a === target ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Manas Apte — Customer-facing AI Engineer</title>
-<meta name="description" content="Manas Apte, customer-facing AI engineer. I build enterprise AI solutions alongside the people who use them, from problem discovery through production deployment." />
+<title>Manas Apte — AI Forward Deployed Engineer</title>
+<meta name="description" content="Manas Apte, AI Forward Deployed Engineer. I build enterprise AI solutions alongside the people who use them, from problem discovery through production deployment." />
 <meta name="theme-color" content="#0e0e0e" />
-<meta property="og:title" content="Manas Apte — Customer-facing AI Engineer" />
+<meta property="og:title" content="Manas Apte — AI Forward Deployed Engineer" />
 <meta property="og:description" content="I turn vague customer problems into working AI." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://manas2409.github.io/assets/manas.jpg" />
@@ -36,7 +36,9 @@ const CONFIG = {
 
   /* ---------- HERO ---------- */
   hero: {
-    role:     "Customer-facing AI Engineer",
+    /* roles you're targeting; shown as chips under your name.
+       The first one also appears under your name in the top bar. */
+    roles:    ["AI Forward Deployed Engineer", "AI Engineer", "Solutions Engineer"],
     tagline:  "I turn vague customer problems into *working AI.*",
     subhead:  "I build enterprise AI solutions alongside the people who use them, taking projects from problem discovery and solution design through rapid prototyping and production deployment. Currently completing my MS in Information Systems at the University of Maryland.",
     buttons: [
@@ -329,13 +331,16 @@ const CONFIG = {
     font-size: clamp(3.2rem, 7.2vw, 6.3rem); font-weight: 500; line-height: .95;
     letter-spacing: -0.045em; text-shadow: 0 0 40px rgba(255,255,255,.16);
   }
-  .hero-role {
-    display: flex; align-items: center; gap: 10px; margin: 22px 0 36px;
-    font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  /* Target roles, shown as chips */
+  .hero-role { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 36px; }
+  .hero-role li {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px;
+    border-radius: 999px; border: 1px solid var(--line-2); background: var(--glass);
+    font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2);
   }
-  .hero-role::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-    box-shadow: 0 0 10px var(--accent-glow);
+  .hero-role li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
   }
   .hero-tagline {
     font-size: clamp(1.7rem, 3.2vw, 2.55rem); font-weight: 500; line-height: 1.12;
@@ -759,7 +764,7 @@ const CONFIG = {
       <div class="hero-body" id="hero-body">
         <div class="hero-text">
           <h1 class="hero-name" id="hero-name"></h1>
-          <div class="hero-role" id="hero-role"></div>
+          <ul class="hero-role" id="hero-role" aria-label="Roles"></ul>
           <p class="hero-tagline" id="hero-tagline"></p>
           <p class="hero-sub" id="hero-sub"></p>
           <div class="hero-btns" id="hero-btns"></div>
@@ -901,13 +906,13 @@ const socials = [
 
 /* Top bar */
 $("brand-name").textContent = CONFIG.name;
-$("brand-role").textContent = CONFIG.hero.role;
+$("brand-role").textContent = CONFIG.hero.roles[0];
 $("top-links").innerHTML = socials.slice(0, 2)
   .map(s => `<a href="${esc(s.href)}"${ext(s.href)}>${esc(s.label)} ${arrow}</a>`).join("");
 
 /* Hero */
 $("hero-name").textContent = CONFIG.name;
-$("hero-role").textContent = CONFIG.hero.role;
+$("hero-role").innerHTML = CONFIG.hero.roles.map(r => `<li>${esc(r)}</li>`).join("");
 $("hero-tagline").innerHTML = rich(CONFIG.hero.tagline);
 const sub = CONFIG.hero.subhead, cut = sub.indexOf(". ");
 $("hero-sub").innerHTML = cut > 0
@@ -1034,7 +1039,7 @@ $("contact-links").innerHTML = [socials[2], socials[0], socials[1]].map(s => `
 $("foot-connect").insertAdjacentHTML("beforeend", socials
   .map(s => `<a href="${esc(s.href)}"${ext(s.href)}>${esc(s.label)} ${arrow}</a>`).join(""));
 $("foot-copy").textContent = `© ${new Date().getFullYear()} ${CONFIG.name}. All rights reserved.`;
-$("foot-sub").textContent = CONFIG.hero.role;
+$("foot-sub").textContent = CONFIG.hero.roles.join(" · ");
 
 /* Pages, in order. Each page ends with a link to the next one. */
 const PAGES = [

@@ -24,7 +24,7 @@ const CONFIG = {
      "mono"  → plain black & white */
   theme: "ocean",
 
-  /* Wrap words in *asterisks* to set them in the italic serif accent
+  /* Wrap words in *asterisks* to give them the blue accent colour
      (works in the hero tagline and the contact heading). */
 
   /* ---------- PERSONAL INFO ---------- */
@@ -206,7 +206,7 @@ const CONFIG = {
 <script>document.documentElement.classList.add("theme-" + (CONFIG.theme || "mono"));</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -226,7 +226,6 @@ const CONFIG = {
     --accent-glow: rgba(255, 255, 255, .6);
     --sans:  'Inter', 'Segoe UI', system-ui, sans-serif;
     --display: 'Inter Tight', 'Inter', 'Segoe UI', system-ui, sans-serif;
-    --serif: 'Instrument Serif', Georgia, serif;
     --mono:  'JetBrains Mono', ui-monospace, Consolas, monospace;
     --ease:  cubic-bezier(.2, .7, .2, 1);
     --gutter: clamp(18px, 3.2vw, 48px);   /* side margin, matches the top bar */
@@ -251,10 +250,9 @@ const CONFIG = {
 
   .wrap { max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 
-  /* Italic serif accent, used for *starred* words */
+  /* Accent for *starred* words: same font as the heading, gradient colour */
   h1 em, h2 em, .hero-tagline em {
-    font-family: var(--serif); font-style: italic; font-weight: 400;
-    letter-spacing: -0.01em; padding-right: 0.08em;
+    font-family: var(--display); font-style: normal; font-weight: inherit; letter-spacing: inherit;
     background: linear-gradient(180deg, #ffffff 15%, #8a8a8a 115%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
@@ -343,7 +341,6 @@ const CONFIG = {
     font-size: clamp(1.7rem, 3.2vw, 2.55rem); font-weight: 500; line-height: 1.12;
     letter-spacing: -0.03em; max-width: 15em; margin-bottom: 24px;
   }
-  .hero-tagline em { font-size: 1.1em; }
   .hero-sub { font-size: 1.04rem; line-height: 1.6; color: var(--muted); max-width: 38em; margin-bottom: 36px; }
   .hero-sub .lead { color: var(--text); }
   .hero-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -411,7 +408,6 @@ const CONFIG = {
     box-shadow: 0 0 8px var(--accent-glow);
   }
   .section h2 { font-size: clamp(2.3rem, 4.8vw, 3.6rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.04em; }
-  .section h2 em { font-size: 1.1em; }
 
   /* Double-bezel card */
   .bezel { padding: 6px; border-radius: 24px; border: 1px solid var(--line); background: rgba(255,255,255,.012); }
@@ -887,7 +883,7 @@ const CONFIG = {
 <script>
 /* ── Render everything from CONFIG ── */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-/* *word* → italic serif accent */
+/* *word* → accent colour */
 const rich = s => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>");
 const $ = id => document.getElementById(id);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;

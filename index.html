@@ -138,8 +138,7 @@ const CONFIG = {
       logo:     "assets/logos/umd.png",
       location: "College Park, MD",
       roles: [
-        { title: "Teaching Assistant", period: "Fall 2026",
-          desc: "Conducted office hours and evaluated coursework for statistics and machine learning courses." },
+        { title: "Research Assistant", period: "Fall 2026" },   /* add desc: "..." or bullets: [...] to describe the projects */
       ],
     },
     {
@@ -513,6 +512,7 @@ const CONFIG = {
   .exp-title { font-size: 1.4rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
   .exp-org { color: var(--muted); margin: 2px 0 14px; }
   .exp-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .exp-head:last-child { margin-bottom: 0; }
   .exp-head .exp-org { margin: 2px 0 0; }
   .exp-head .logo-tile { width: 48px; height: 48px; border-radius: 12px; }
   .exp-head + .exp-summary { margin-top: 0; }
@@ -1037,7 +1037,7 @@ $("cases").innerHTML = CONFIG.caseStudies.map(c => {
 /* Experience */
 const roleBody = r => r.bullets
   ? `<ul class="exp-bullets">${r.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
-  : `<p class="exp-desc">${esc(r.desc)}</p>`;
+  : r.desc ? `<p class="exp-desc">${esc(r.desc)}</p>` : "";
 
 $("exp").innerHTML = CONFIG.experience.map(e => {
   if (e.roles.length === 1) {

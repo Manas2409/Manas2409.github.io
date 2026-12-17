@@ -135,6 +135,7 @@ const CONFIG = {
   experience: [
     {
       company:  "UMD Smith School of Business",
+      url:      "https://www.rhsmith.umd.edu/",   /* company name links here; leave out for no link */
       logo:     "assets/logos/umd.png",
       location: "College Park, MD",
       period:   "Aug–Dec 2026",
@@ -160,6 +161,7 @@ const CONFIG = {
     },
     {
       company:  "Actin Technologies",
+      url:      "https://actin.co.in/",
       logo:     "assets/logos/actin.png",
       location: "Pune, India",
       period:   "Aug 2022–Jul 2025",
@@ -381,12 +383,14 @@ const CONFIG = {
 
   .hero-sub { font-size: 1.04rem; line-height: 1.6; color: var(--muted); max-width: 38em; margin-bottom: 36px; }
   .hero-sub .lead { color: var(--text); }
-  .hero-sub a {
+  /* in-text links: the hero intro and company names in Experience */
+  .hero-sub a, .org-link {
     color: var(--text); text-decoration: underline; text-decoration-thickness: 1px;
     text-underline-offset: 4px; text-decoration-color: rgba(127, 207, 255, .55);
     transition: color .2s, text-decoration-color .2s;
   }
-  .hero-sub a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .hero-sub a:hover, .org-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .exp-org .org-link { color: var(--text-2); }
   .hero-sub b { font-weight: inherit; color: var(--text); }
   .hero-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
@@ -1039,6 +1043,10 @@ $("cases").innerHTML = CONFIG.caseStudies.map(c => {
 }).join("");
 
 /* Experience */
+/* company name, linked to its site when it has a url */
+const orgName = e => e.url
+  ? `<a class="org-link" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.company)}</a>`
+  : esc(e.company);
 const roleBody = r => r.bullets
   ? `<ul class="exp-bullets">${r.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`
   : r.desc ? `<p class="exp-desc">${esc(r.desc)}</p>` : "";
@@ -1054,7 +1062,7 @@ $("exp").innerHTML = CONFIG.experience.map(e => {
         ${logoTile(e.logo)}
         <div>
           <div class="exp-title">${esc(r.title)}</div>
-          <div class="exp-org">${esc(e.company)}</div>
+          <div class="exp-org">${orgName(e)}</div>
         </div>
       </div>
       ${roleBody(r)}
@@ -1077,7 +1085,7 @@ $("exp").innerHTML = CONFIG.experience.map(e => {
     <div>
       <div class="exp-head">
         ${logoTile(e.logo)}
-        <div class="exp-title">${esc(e.company)}${e.formerly ? ` <span class="exp-org">(formerly ${esc(e.formerly)})</span>` : ""}</div>
+        <div class="exp-title">${orgName(e)}${e.formerly ? ` <span class="exp-org">(formerly ${esc(e.formerly)})</span>` : ""}</div>
       </div>
       ${e.summary ? `<p class="exp-desc exp-summary">${esc(e.summary)}</p>` : ""}
       <div class="exp-roles">${roles}</div>

@@ -38,16 +38,16 @@ const CONFIG = {
   hero: {
     /* roles you're targeting; shown as chips under your name.
        The first one also appears under your name in the top bar. */
-    roles:    ["AI Forward Deployed Engineer", "AI Engineer", "Solutions Engineer"],
+    roles:    ["AI Forward Deployed Engineer", "AI Engineer", "AI Solutions Engineer"],
     tagline:  "I turn vague customer problems into *working AI.*",
-    /* quick facts, LinkedIn-style; logo = image path, or icon: "pin" */
-    facts: [
-      { logo: "assets/logos/umd.png",     title: "University of Maryland", sub: "MS Information Systems · GPA 3.88" },
-      { logo: "assets/logos/stealth.jpg", title: "ArtaSupport.ai",         sub: "AI Engineering Intern · Summer 2026" },
-      { logo: "assets/logos/actin.png",   title: "Actin Technologies",     sub: "AI Solutions Engineer · 3 yrs" },
-      { icon: "pin",                      title: "College Park, MD",       sub: "Graduating Dec 2026" },
-    ],
-    subhead:  "I build enterprise AI solutions alongside the people who use them, taking projects from problem discovery and solution design through rapid prototyping and production deployment.",
+    /* Short intro under the tagline. The first sentence is shown brighter.
+       Write [link text](https://...) to turn a name into a link,
+       or **name** to highlight a name that has no page to link to. */
+    subhead:  "I'm looking for forward deployed and solutions engineering roles where I build AI side by side with customers. I recently graduated from the [University of Maryland](https://umd.edu) with an MS in Information Systems, and previously built production AI for clients at [Actin Technologies](https://actin.co.in) and **ArtaSupport.ai**.",
+    /* LinkedIn-style quick facts with logos (hidden for now; add entries to show them), e.g.
+       { logo: "assets/logos/umd.png", title: "University of Maryland", sub: "MS Information Systems" },
+       { icon: "pin", title: "College Park, MD", sub: "Open to relocation" }, */
+    facts: [],
     buttons: [
       { text: "See my work",  href: "#work",    style: "primary" },
       { text: "Get in touch", href: "#contact", style: "outline" },
@@ -181,7 +181,7 @@ const CONFIG = {
     {
       degree:  "MS, Information Systems",
       school:  "University of Maryland, College Park · Smith School of Business",
-      period:  "Aug 2025 – Dec 2026 (expected)",
+      period:  "Aug 2025 – Dec 2026",
       details: ["GPA 3.88 / 4"],
     },
     {
@@ -378,6 +378,13 @@ const CONFIG = {
 
   .hero-sub { font-size: 1.04rem; line-height: 1.6; color: var(--muted); max-width: 38em; margin-bottom: 36px; }
   .hero-sub .lead { color: var(--text); }
+  .hero-sub a {
+    color: var(--text); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 4px; text-decoration-color: rgba(127, 207, 255, .55);
+    transition: color .2s, text-decoration-color .2s;
+  }
+  .hero-sub a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .hero-sub b { font-weight: inherit; color: var(--text); }
   .hero-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
   .photo-frame {
@@ -961,15 +968,24 @@ $("top-links").innerHTML = socials.slice(0, 2)
 $("hero-name").textContent = CONFIG.name;
 $("hero-role").innerHTML = CONFIG.hero.roles.map(r => `<li>${esc(r)}</li>`).join("");
 $("hero-tagline").innerHTML = rich(CONFIG.hero.tagline);
-$("hero-facts").innerHTML = (CONFIG.hero.facts || []).map(f => `
+const facts = CONFIG.hero.facts || [];
+if (facts.length) {
+  $("hero-facts").innerHTML = facts.map(f => `
   <li class="fact">
     ${f.logo ? logoTile(f.logo) : `<span class="logo-tile icon" aria-hidden="true">${ICONS[f.icon] || ""}</span>`}
     <div><div class="fact-title">${esc(f.title)}</div><div class="fact-sub">${esc(f.sub)}</div></div>
   </li>`).join("");
+} else {
+  $("hero-facts").remove();
+}
+/* [text](https://url) → link that opens in a new tab; **text** → highlighted name */
+const linkify = s => esc(s)
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, `<a href="$2" target="_blank" rel="noopener">$1</a>`)
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 const sub = CONFIG.hero.subhead, cut = sub.indexOf(". ");
 $("hero-sub").innerHTML = cut > 0
-  ? `<span class="lead">${esc(sub.slice(0, cut + 1))}</span> ${esc(sub.slice(cut + 2))}`
-  : `<span class="lead">${esc(sub)}</span>`;
+  ? `<span class="lead">${linkify(sub.slice(0, cut + 1))}</span> ${linkify(sub.slice(cut + 2))}`
+  : `<span class="lead">${linkify(sub)}</span>`;
 const btnClass = { primary: "btn-primary", outline: "btn-outline", link: "btn-link" };
 $("hero-btns").innerHTML = CONFIG.hero.buttons.map(b =>
   `<a href="${esc(b.href)}" class="btn ${btnClass[b.style] || "btn-outline"}"${ext(b.href)}>${esc(b.text)}</a>`

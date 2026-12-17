@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
-  <!-- generic "stealth-mode startup" mark: a plain building -->
-  <path d="M15 43V17.5c0-.83.67-1.5 1.5-1.5h15c.83 0 1.5.67 1.5 1.5V43z" fill="#8b98a5"/>
-  <path d="M33 25h7.5c.83 0 1.5.67 1.5 1.5V43h-9z" fill="#6f7c88"/>
-  <path d="M19 21h3v3h-3zm7 0h3v3h-3zm-7 6h3v3h-3zm7 0h3v3h-3zm-7 6h3v3h-3zm7 0h3v3h-3zm10-3h2v2.5h-2zm0 5h2v2.5h-2z" fill="#eef1f4"/>
-  <path d="M12 43h32" stroke="#6f7c88" stroke-width="2" stroke-linecap="round"/>
-</svg>
